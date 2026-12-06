@@ -44,11 +44,13 @@ jobs:
             --exclude='.*' \
             --exclude='_site/' \
             --exclude='node_modules/' \
+            --exclude='scripts/' \
             --exclude='*.md' \
             --exclude='package.json' \
             --exclude='package-lock.json' \
             --exclude='LICENSE' \
             ./ _site/
+          python3 scripts/fingerprint_assets.py _site
           test -f _site/index.html
           test -f _site/404.html
           test -f _site/_headers
