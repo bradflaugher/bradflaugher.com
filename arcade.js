@@ -2,7 +2,7 @@
   'use strict';
 
   const GAMES = [
-    { title: 'Wurst Game', url: 'https://wurstgame.win', media: '/media/wurst-game.webp', still: '/media/stills/wurst-game.webp', alt: 'Wurst Game: 3D Bavarian grilling puzzle gameplay' },
+    { title: 'Wurst', url: 'https://wurstgame.win', media: '/media/wurst-game.webp', still: '/media/stills/wurst-game.webp', alt: 'Wurst Game: 3D Bavarian grilling puzzle gameplay' },
     { title: 'Shrew Train', url: 'https://shrewtrain.win', media: '/media/shrew-train.webp', still: '/media/stills/shrew-train.webp', alt: 'Shrew Train: nocturnal forest cantilever puzzle gameplay' },
     { title: 'Life of Golf', url: 'https://lifeofgolf.win', media: '/media/life-of-golf.webp', still: '/media/stills/life-of-golf.webp', alt: 'Life of Golf: isometric 3D golf puzzle card gameplay' },
     { title: 'FART BUBBLE', url: 'https://fartbubble.win', media: '/media/fartbubble.webp', still: '/media/stills/fartbubble.webp', alt: 'FART BUBBLE: ninja Sewer Pig arcade climber gameplay' },
@@ -10,10 +10,11 @@
     { title: 'Open World', url: 'https://open-world.win', media: '/media/open-world-web.webp', still: '/media/stills/open-world-web.webp', alt: 'Open World Web: Game Boy Color coastal exploration gameplay' },
     { title: 'Pip Pip Pow!', url: 'https://pippippow.win', media: '/media/pip-pip-pow.webp', still: '/media/stills/pip-pip-pow.webp', alt: 'Pip Pip Pow!: domino logic puzzle gameplay' },
     { title: 'Box-Ticker Chess', url: 'https://boxtickerchess.win', media: '/media/box-ticker-chess.webp', still: '/media/stills/box-ticker-chess.webp', alt: 'Box-Ticker Chess: Three-Check chess gameplay' },
-    { title: 'post-training', url: 'https://post-training.win', media: '/media/post-training.webp', still: '/media/stills/post-training.webp', alt: 'post-training: 11.8M browser language model word game' }
+    { title: 'post-training', url: 'https://post-training.win', media: '/media/post-training.webp', still: '/media/stills/post-training.webp', alt: 'post-training: 11.8M browser language model word game' },
+    { title: "'Bout That Action", url: 'https://play.google.com/store/apps/details?id=com.bradflaugher.aboutthataction', media: '/media/bout-that-action.webp', still: '/media/stills/bout-that-action.webp', alt: "'Bout That Action: drop in from the roof and clear the tower on Android" }
   ];
 
-  // --- 1. Pop-Art Arcade Cabinet ---
+  // --- 1. High-Contrast Arcade Cabinet + Page-Wide Swipe Control ---
   const cabinet = document.getElementById('arcade');
   const marqueeTitle = document.getElementById('marquee-title');
   const marqueeLed = document.getElementById('marquee-led-text');
@@ -52,6 +53,10 @@
     pipStrip.innerHTML = '';
     pips.forEach((p) => pipStrip.appendChild(p));
 
+    function formatCounter(i) {
+      return `${String(i + 1).padStart(2, '0')}/${String(GAMES.length).padStart(2, '0')}`;
+    }
+
     function nudgeStick(dir) {
       if (!stickBtn) return;
       const cls = dir < 0 ? 'tilt-left' : 'tilt-right';
@@ -77,7 +82,7 @@
         playBtn.setAttribute('aria-label', `Play ${game.title}`);
       }
       if (marqueeLed && !coinTimer) {
-        marqueeLed.textContent = `0${idx + 1}/0${GAMES.length}`;
+        marqueeLed.textContent = formatCounter(idx);
       }
       pips.forEach((p, i) => {
         const active = i === idx;
@@ -111,7 +116,7 @@
         if (coinTimer) window.clearTimeout(coinTimer);
         coinTimer = window.setTimeout(() => {
           coinTimer = null;
-          marqueeLed.textContent = `0${idx + 1}/0${GAMES.length}`;
+          marqueeLed.textContent = formatCounter(idx);
         }, 1600);
       });
     }
@@ -133,6 +138,32 @@
         }
       });
     }
+
+    // Horizontal touch swipe anywhere on the page cycles through games
+    let touchStartX = null;
+    let touchStartY = null;
+    document.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (touchStartX === null || touchStartY === null || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      touchStartX = null;
+      touchStartY = null;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) {
+          nudgeStick(1);
+          showGame(idx + 1);
+        } else {
+          nudgeStick(-1);
+          showGame(idx - 1);
+        }
+      }
+    }, { passive: true });
 
     showGame(0);
     if (!reducedMotion) {
@@ -166,7 +197,7 @@
     });
   });
 
-  // --- 3. GitHub Ben-Day Dot Matrix Pulse ---
+  // --- 3. GitHub Contribution Matrix Pulse ---
   const ledMatrix = document.getElementById('gh-matrix');
   if (ledMatrix) {
     let pulseTimer = null;

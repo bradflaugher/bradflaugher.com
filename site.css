@@ -1,5 +1,6 @@
-/* Roy Lichtenstein Pop-Art Lithograph Single-Page Gallery for bradflaugher.com
-   100% self-contained: flat primary CMYK inks, Ben-Day halftone dots, zero external deps, zero scroll. */
+/* Windows High-Contrast Black × Roy Lichtenstein Pop-Art Lithograph for bradflaugher.com
+   100% self-contained: pure black, electric purple & terminal green HC theme,
+   authentic bf-12c & GitHub panels, zero external deps, zero scroll. */
 
 @font-face {
   font-family: 'Hack';
@@ -24,17 +25,17 @@
 }
 
 :root {
-  /* Authentic Lichtenstein Pop-Art Lithograph Palette */
-  --ink: #111111;
-  --paper: #f7f1e1;
-  --paper-hi: #fffdf7;
+  /* Windows High-Contrast Black + Purple + Green Palette */
+  --bg: #000000;
+  --ink: #000000;
+  --border-hc: #ffffff;
   --white: #ffffff;
-  --red: #e62129;
-  --blue: #0057b8;
-  --cyan: #2eb8f5;
-  --yellow: #ffd600;
-  --lime: #d8ee26;
-  --green: #149650;
+  --purple: #8000ff;
+  --purple-hi: #b266ff;
+  --green: #00ff41;
+  --green-dk: #009e2a;
+  --yellow: #ffff00;
+  --cyan: #00ffff;
 
   --display: 'Impact', 'Arial Black', 'Haettenschweiler', system-ui, sans-serif;
   --pixel: 'Departure Mono', 'Hack', ui-monospace, Menlo, monospace;
@@ -54,25 +55,25 @@ html, body {
   overflow: hidden;
   -webkit-text-size-adjust: 100%;
   font-family: var(--mono);
-  color: var(--ink);
+  color: var(--white);
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- Archival Lithograph Paper + Ben-Day Halftone Backdrop ---------- */
+/* ---------- High-Contrast Black + Purple Ben-Day Halftone Backdrop ---------- */
 body {
-  background-color: var(--paper);
+  background-color: var(--bg);
   background-image:
-    radial-gradient(circle, rgba(0, 87, 184, 0.16) 1.55px, transparent 1.65px);
+    radial-gradient(circle, rgba(128, 0, 255, 0.34) 1.55px, transparent 1.65px);
   background-size: 11px 11px;
 }
 
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible {
-  outline: 4px solid var(--red);
+  outline: 3px solid var(--yellow);
   outline-offset: 2px;
 }
 
-/* ---------- Single-Viewport Comic Print Frame ---------- */
+/* ---------- Single-Viewport Comic Frame ---------- */
 .shrine {
   width: 100%;
   height: 100%;
@@ -93,20 +94,20 @@ a:focus-visible, button:focus-visible {
     "calc arcade tennis";
 }
 
-/* ---------- Lichtenstein Lithograph Masthead (with Drowning Girl Wave Homage) ---------- */
+/* ---------- High-Contrast Lichtenstein Masthead ---------- */
 .masthead {
   grid-area: head;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   padding: clamp(6px, 1vh, 11px) clamp(12px, 1.8vw, 22px);
-  border: 4px solid var(--ink);
-  background-color: var(--yellow);
-  background-image: radial-gradient(circle, rgba(230, 33, 41, 0.16) 1.5px, transparent 1.6px);
+  border: 3px solid var(--border-hc);
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, rgba(0, 255, 65, 0.16) 1.4px, transparent 1.5px);
   background-size: 9px 9px;
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow: 5px 5px 0 var(--purple);
   overflow: hidden;
 }
 
@@ -129,44 +130,44 @@ a:focus-visible, button:focus-visible {
 }
 
 .masthead__title {
-  font: 900 clamp(22px, 3.6vw, 44px)/0.95 var(--display);
-  letter-spacing: 0.04em;
+  font: 900 clamp(20px, 3.4vw, 42px)/0.95 var(--display);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--white);
-  -webkit-text-stroke: 2.2px var(--ink);
+  -webkit-text-stroke: 2px var(--ink);
   paint-order: stroke fill;
-  text-shadow: 4px 4px 0 var(--red), 7px 7px 0 var(--ink);
+  text-shadow: 3px 3px 0 var(--purple), 6px 6px 0 var(--green);
   white-space: nowrap;
 }
 
-/* Iconic Lichtenstein Drowning Girl Thought Cloud */
+/* High-Contrast Drowning Girl Thought Cloud */
 .thought-cloud {
   position: relative;
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
+  padding: 5px 13px;
   border-radius: 999px;
-  border: 3px solid var(--ink);
-  background: var(--white);
-  color: var(--ink);
-  font: 700 clamp(10px, 1.1vw, 12.5px)/1.15 var(--pixel);
+  border: 2.5px solid var(--white);
+  background: var(--bg);
+  color: var(--green);
+  font: 700 clamp(10px, 1.05vw, 12px)/1.15 var(--pixel);
   font-style: italic;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--purple);
   cursor: pointer;
   white-space: nowrap;
   transition: transform 0.1s ease, background 0.1s ease;
 }
 .thought-cloud:hover {
-  background: var(--paper-hi);
+  background: var(--purple);
+  color: var(--white);
   transform: translate(-1px, -1px);
 }
 .thought-cloud:active {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
+  box-shadow: 1px 1px 0 var(--purple);
 }
 
 .masthead__tools {
@@ -185,35 +186,43 @@ a:focus-visible, button:focus-visible {
   gap: 5px;
   height: clamp(28px, 3.6vh, 34px);
   padding: 0 11px;
-  border: 3px solid var(--ink);
-  background: var(--white);
-  color: var(--ink);
+  border: 2.5px solid var(--white);
+  background: var(--purple);
+  color: var(--white);
   font: 700 11px/1 var(--pixel);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--green);
   cursor: pointer;
+  white-space: nowrap;
   transition: transform 0.1s ease, background 0.1s ease;
 }
-.litho-chip:hover { background: var(--cyan); transform: translate(-1px, -1px); }
-.litho-chip:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.litho-chip:hover { background: var(--purple-hi); color: var(--ink); transform: translate(-1px, -1px); }
+.litho-chip:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--green); }
 
-/* ---------- Shared Flat Comic Lithograph Panel ---------- */
+.litho-chip--play {
+  background: var(--green);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--purple);
+}
+.litho-chip--play:hover { background: var(--yellow); color: var(--ink); }
+
+/* ---------- Shared High-Contrast Panel ---------- */
 .artifact {
   position: relative;
   min-width: 0;
   min-height: 0;
-  border: 4px solid var(--ink);
+  border: 3px solid var(--border-hc);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow: 5px 5px 0 var(--purple);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .artifact:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 var(--ink);
+  box-shadow: 7px 7px 0 var(--green);
 }
 
 .nameplate {
@@ -221,20 +230,20 @@ a:focus-visible, button:focus-visible {
   align-items: center;
   gap: 5px;
   padding: 3px 9px;
-  border: 3px solid var(--ink);
-  background: var(--yellow);
-  color: var(--ink);
+  border: 2.5px solid var(--white);
+  background: var(--purple);
+  color: var(--white);
   font: 900 clamp(11px, 1.2vw, 14px)/1 var(--display);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--green);
   white-space: nowrap;
 }
-.nameplate--red { background: var(--red); color: var(--white); }
-.nameplate--blue { background: var(--blue); color: var(--white); }
-.nameplate--white { background: var(--white); color: var(--ink); }
+.nameplate--green { background: var(--green); color: var(--ink); box-shadow: 3px 3px 0 var(--purple); }
+.nameplate--calc { background: #111111; color: #f3d27a; border-color: #111111; box-shadow: 2px 2px 0 #111111; }
+.nameplate--gh { background: #26a641; color: #ffffff; border-color: #090d12; box-shadow: 2px 2px 0 #090d12; }
 
-/* ==================== CENTERPIECE: FLAT POP-ART ARCADE CABINET ==================== */
+/* ==================== CENTERPIECE: HIGH-CONTRAST ARCADE CABINET ==================== */
 .cabinet {
   grid-area: arcade;
   min-width: 0;
@@ -243,15 +252,15 @@ a:focus-visible, button:focus-visible {
   flex-direction: column;
   gap: clamp(6px, 1vh, 10px);
   padding: clamp(8px, 1.3vmin, 14px);
-  border: 4px solid var(--ink);
-  background-color: var(--red);
-  background-image: radial-gradient(circle, rgba(17, 17, 17, 0.2) 1.8px, transparent 1.9px);
+  border: 3.5px solid var(--border-hc);
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, rgba(128, 0, 255, 0.36) 1.7px, transparent 1.8px);
   background-size: 10px 10px;
-  box-shadow: 7px 7px 0 var(--ink);
+  box-shadow: 6px 6px 0 var(--green);
   position: relative;
 }
 
-/* Flat Pop-Art Arcade Marquee */
+/* High-Contrast Purple Marquee */
 .marquee {
   flex: none;
   display: flex;
@@ -259,18 +268,19 @@ a:focus-visible, button:focus-visible {
   justify-content: space-between;
   gap: 8px;
   padding: clamp(6px, 0.9vh, 10px) clamp(10px, 1.4vw, 16px);
-  border: 3.5px solid var(--ink);
-  background-color: var(--yellow);
-  background-image: radial-gradient(circle, rgba(230, 33, 41, 0.18) 1.4px, transparent 1.5px);
+  border: 3px solid var(--white);
+  background-color: var(--purple);
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.25) 1.4px, transparent 1.5px);
   background-size: 8px 8px;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 4px 4px 0 var(--green);
 }
 
 .marquee__game {
   font: 900 clamp(16px, 2.2vw, 26px)/1 var(--display);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--white);
+  text-shadow: 2px 2px 0 var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -282,9 +292,9 @@ a:focus-visible, button:focus-visible {
   align-items: center;
   gap: 6px;
   padding: 4px 9px;
-  border: 2.5px solid var(--ink);
-  background: var(--white);
-  color: var(--ink);
+  border: 2px solid var(--white);
+  background: var(--bg);
+  color: var(--green);
   font: 700 clamp(10px, 1vw, 12px)/1 var(--pixel);
   white-space: nowrap;
 }
@@ -292,11 +302,10 @@ a:focus-visible, button:focus-visible {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 2px solid var(--ink);
-  background: var(--red);
+  background: var(--green);
 }
 
-/* Bold Inked CRT Frame */
+/* Crisp Inked CRT Frame */
 .crt-shell {
   flex: 1 1 0;
   min-height: 0;
@@ -304,8 +313,8 @@ a:focus-visible, button:focus-visible {
   flex-direction: column;
   gap: 7px;
   padding: clamp(7px, 1.1vmin, 11px);
-  border: 3.5px solid var(--ink);
-  background: var(--ink);
+  border: 3px solid var(--white);
+  background: var(--bg);
 }
 
 .crt-link {
@@ -313,19 +322,19 @@ a:focus-visible, button:focus-visible {
   flex: 1 1 0;
   min-height: 0;
   display: block;
-  border: 3px solid var(--white);
+  border: 2.5px solid var(--green);
   overflow: hidden;
-  background: #0d0d0d;
+  background: #050505;
 }
 
 .crt-media {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #000000;
   display: block;
 }
 
-/* Subtle halftone print texture on CRT corners */
 .crt-link::after {
   content: "";
   position: absolute;
@@ -333,28 +342,14 @@ a:focus-visible, button:focus-visible {
   pointer-events: none;
   background-image: repeating-linear-gradient(
     0deg,
-    rgba(0, 0, 0, 0.08) 0px,
-    rgba(0, 0, 0, 0.08) 1px,
+    rgba(0, 0, 0, 0.1) 0px,
+    rgba(0, 0, 0, 0.1) 1px,
     transparent 1px,
     transparent 4px
   );
 }
 
-.crt-play-pill {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  z-index: 3;
-  padding: 5px 12px;
-  border: 3px solid var(--ink);
-  background: var(--yellow);
-  color: var(--ink);
-  font: 900 12px/1 var(--display);
-  letter-spacing: 0.06em;
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-/* 9 Flat Comic Cartridge Selector Dots */
+/* 9 High-Contrast Cartridge Selector Pips */
 .pip-strip {
   flex: none;
   display: flex;
@@ -367,19 +362,19 @@ a:focus-visible, button:focus-visible {
 .pip {
   width: clamp(16px, 2.2vw, 24px);
   height: clamp(10px, 1.3vh, 13px);
-  border: 2.5px solid var(--white);
-  background: #2b2b2b;
+  border: 2px solid var(--white);
+  background: var(--bg);
   cursor: pointer;
   transition: transform 0.1s ease, background 0.1s ease;
 }
-.pip:hover { transform: scale(1.15); background: var(--cyan); }
+.pip:hover { transform: scale(1.15); background: var(--purple-hi); }
 .pip.is-active {
-  background: var(--yellow);
-  border-color: var(--yellow);
+  background: var(--green);
+  border-color: var(--green);
   transform: scale(1.15);
 }
 
-/* Flat Pop-Art Control Deck */
+/* High-Contrast Arcade Control Deck */
 .deck {
   flex: none;
   display: flex;
@@ -387,22 +382,22 @@ a:focus-visible, button:focus-visible {
   justify-content: space-between;
   gap: clamp(6px, 1vw, 12px);
   padding: clamp(6px, 1vh, 10px) clamp(10px, 1.4vw, 16px);
-  border: 3.5px solid var(--ink);
-  background-color: var(--blue);
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.18) 1.5px, transparent 1.6px);
+  border: 3px solid var(--white);
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, rgba(0, 255, 65, 0.2) 1.5px, transparent 1.6px);
   background-size: 9px 9px;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 4px 4px 0 var(--purple);
 }
 
-/* Flat Inked Joystick */
+/* High-Contrast Joystick */
 .stick-btn {
   position: relative;
   width: clamp(38px, 5vmin, 46px);
   height: clamp(38px, 5vmin, 46px);
   border-radius: 50%;
-  border: 3px solid var(--ink);
-  background: var(--white);
-  box-shadow: 3px 3px 0 var(--ink);
+  border: 2.5px solid var(--white);
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--purple);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -413,8 +408,8 @@ a:focus-visible, button:focus-visible {
   width: 60%;
   height: 60%;
   border-radius: 50%;
-  border: 3px solid var(--ink);
-  background: var(--red);
+  border: 2.5px solid var(--white);
+  background: var(--green);
   transition: transform 0.12s ease;
 }
 .stick-btn.tilt-left .stick-ball { transform: translateX(-6px); }
@@ -426,7 +421,7 @@ a:focus-visible, button:focus-visible {
   gap: clamp(6px, 0.9vw, 10px);
 }
 
-/* Flat Comic Arcade Pushbuttons */
+/* High-Contrast Pushbuttons (Single PLAY button!) */
 .arc-btn {
   display: inline-flex;
   align-items: center;
@@ -434,42 +429,44 @@ a:focus-visible, button:focus-visible {
   height: clamp(34px, 4.4vh, 42px);
   min-width: clamp(36px, 4.6vw, 46px);
   padding: 0 clamp(9px, 1.2vw, 14px);
-  border: 3px solid var(--ink);
+  border: 2.5px solid var(--white);
   font: 900 clamp(11px, 1.2vw, 14px)/1 var(--display);
   letter-spacing: 0.05em;
-  color: var(--ink);
+  color: var(--white);
+  background: var(--purple);
   cursor: pointer;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--green);
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
-.arc-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
-.arc-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-.arc-btn--cyan { background: var(--cyan); }
-.arc-btn--gold { background: var(--white); }
+.arc-btn:hover { background: var(--purple-hi); color: var(--ink); transform: translate(-1px, -1px); }
+.arc-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--green); }
 .arc-btn--play {
-  background: var(--yellow);
-  padding: 0 clamp(12px, 1.6vw, 20px);
+  background: var(--green);
+  color: var(--ink);
+  padding: 0 clamp(14px, 1.8vw, 22px);
+  box-shadow: 3px 3px 0 var(--purple);
 }
+.arc-btn--play:hover { background: var(--yellow); color: var(--ink); }
 
-/* Flat 25¢ Coin Stamp Button */
 .coin-btn {
   flex: none;
   height: clamp(32px, 4vh, 38px);
   padding: 0 9px;
-  border: 3px solid var(--ink);
-  background: var(--red);
-  color: var(--white);
+  border: 2.5px solid var(--white);
+  background: var(--bg);
+  color: var(--yellow);
   font: 700 10.5px/1 var(--pixel);
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--purple);
   cursor: pointer;
 }
-.coin-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.coin-btn:hover { background: var(--purple); color: var(--white); }
+.coin-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--purple); }
 
-/* ==================== ARTIFACT 1: DIVID3 SEARCH PRISM ==================== */
+/* ==================== PANEL 1: DIVID3 (HIGH-CONTRAST BLACK + PURPLE) ==================== */
 .artifact--divid3 {
   grid-area: divid3;
-  background-color: var(--cyan);
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.28) 1.8px, transparent 1.9px);
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, rgba(128, 0, 255, 0.34) 1.7px, transparent 1.8px);
   background-size: 9px 9px;
   padding: clamp(8px, 1.2vmin, 13px);
   gap: 7px;
@@ -488,15 +485,16 @@ a:focus-visible, button:focus-visible {
   flex: 1 1 0;
   min-height: 0;
   display: block;
-  border: 3.5px solid var(--ink);
+  border: 2.5px solid var(--white);
   overflow: hidden;
-  background: var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--green);
 }
 .prism-lens img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #000000;
   display: block;
 }
 
@@ -509,16 +507,15 @@ a:focus-visible, button:focus-visible {
   flex: 1;
   text-align: center;
   padding: 3px 4px;
-  border: 2.5px solid var(--ink);
+  border: 2px solid var(--white);
   font: 700 9.5px/1 var(--pixel);
   color: var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
 }
-.beam-led--a { background: var(--yellow); }
-.beam-led--b { background: var(--white); }
-.beam-led--c { background: var(--red); color: var(--white); }
+.beam-led--a { background: var(--green); }
+.beam-led--b { background: var(--purple-hi); }
+.beam-led--c { background: var(--yellow); }
 
-/* ==================== ARTIFACT 2: BF-12C AUTHENTIC COLOR SCHEME ==================== */
+/* ==================== PANEL 2: BF-12C AUTHENTIC COLOR SCHEME (PRESERVED!) ==================== */
 .artifact--calc {
   grid-area: calc;
   background:
@@ -532,7 +529,7 @@ a:focus-visible, button:focus-visible {
   align-items: center;
   justify-content: flex-end;
   padding: clamp(5px, 0.9vh, 9px) 10px;
-  border: 3px solid var(--ink);
+  border: 3px solid #111111;
   background: #0c2115;
 }
 
@@ -554,29 +551,29 @@ a:focus-visible, button:focus-visible {
 }
 
 .ckey {
-  border: 2.5px solid var(--ink);
+  border: 2.5px solid #111111;
   background: #36312d;
   color: #f7f1e1;
   font: 700 clamp(10px, 1.1vw, 12px)/1 var(--pixel);
   cursor: pointer;
-  box-shadow: 2px 2px 0 var(--ink);
+  box-shadow: 2px 2px 0 #111111;
   transition: transform 0.08s ease;
 }
 .ckey:hover { background: #4a433d; }
-.ckey:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
-.ckey--f { background: #f08a18; color: var(--ink); }
+.ckey:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #111111; }
+.ckey--f { background: #f08a18; color: #111111; }
 .ckey--f:hover { background: #ff9d2e; }
-.ckey--g { background: #35b8e8; color: var(--ink); }
+.ckey--g { background: #35b8e8; color: #111111; }
 .ckey--g:hover { background: #52c8f5; }
 .ckey--go {
   background: #d8ae48;
-  color: var(--ink);
+  color: #111111;
   display: grid;
   place-items: center;
   text-decoration: none;
 }
 
-/* ==================== ARTIFACT 3: GITHUB GREEN CONTRIBUTION VIEW ==================== */
+/* ==================== PANEL 3: GITHUB GREEN CONTRIBUTION VIEW (PRESERVED!) ==================== */
 .artifact--github {
   grid-area: github;
   background-color: #161b22;
@@ -594,7 +591,7 @@ a:focus-visible, button:focus-visible {
   grid-template-rows: repeat(5, 1fr);
   gap: clamp(3px, 0.6vmin, 6px);
   padding: clamp(6px, 1vmin, 9px);
-  border: 3.5px solid var(--ink);
+  border: 3px solid #090d12;
   background: #0d1117;
   cursor: pointer;
 }
@@ -623,31 +620,29 @@ a:focus-visible, button:focus-visible {
   justify-content: center;
   gap: 6px;
   padding: clamp(6px, 1vh, 10px) 8px;
-  border: 3.5px solid var(--ink);
+  border: 3px solid #090d12;
   background: #39d353;
-  color: var(--ink);
+  color: #090d12;
   font: 900 clamp(11px, 1.2vw, 14px)/1 var(--display);
   letter-spacing: 0.05em;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 3px 3px 0 #090d12;
   transition: transform 0.08s ease;
   white-space: nowrap;
 }
 .octo-keycap:hover { background: #56f06e; }
-.octo-keycap:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.octo-keycap:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #090d12; }
 
 .octo-keycap--hf {
-  background: var(--yellow);
-  color: var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  background: #ffd600;
+  color: #090d12;
 }
-.octo-keycap--hf:hover { background: #ffe44d; color: var(--ink); }
-.octo-keycap--hf:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.octo-keycap--hf:hover { background: #ffe44d; }
 
-/* ==================== ARTIFACT 4: TENNIS & CLUBLOCKER POP-ART PANEL ==================== */
+/* ==================== PANEL 4: CLUBLOCKER (HIGH-CONTRAST BLACK + GREEN COURT) ==================== */
 .artifact--tennis {
   grid-area: tennis;
-  background-color: var(--blue);
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.22) 1.8px, transparent 1.9px);
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, rgba(0, 255, 65, 0.24) 1.7px, transparent 1.8px);
   background-size: 9px 9px;
   padding: clamp(8px, 1.2vmin, 13px);
   gap: 7px;
@@ -659,13 +654,13 @@ a:focus-visible, button:focus-visible {
   min-height: 0;
   display: grid;
   place-items: center;
-  border: 3.5px solid var(--ink);
+  border: 2.5px solid var(--white);
   overflow: hidden;
-  background-color: var(--green);
+  background-color: #081f10;
   background-image:
-    linear-gradient(90deg, transparent 48.5%, var(--white) 48.5% 51.5%, transparent 51.5%),
-    linear-gradient(0deg, transparent 48%, var(--white) 48% 52%, transparent 52%);
-  box-shadow: 3px 3px 0 var(--ink);
+    linear-gradient(90deg, transparent 48.5%, var(--green) 48.5% 51.5%, transparent 51.5%),
+    linear-gradient(0deg, transparent 48%, var(--green) 48% 52%, transparent 52%);
+  box-shadow: 3px 3px 0 var(--purple);
 }
 
 .racquet-balls {
@@ -689,13 +684,13 @@ a:focus-visible, button:focus-visible {
   position: absolute;
   top: 6px;
   right: 8px;
-  padding: 4px 9px;
-  border: 2.5px solid var(--ink);
-  background: var(--red);
+  padding: 3px 8px;
+  border: 2px solid var(--white);
+  background: var(--purple);
   color: var(--yellow);
-  font: 900 12px/1 var(--display);
+  font: 900 11px/1 var(--display);
   transform: rotate(7deg);
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 2px 2px 0 var(--green);
 }
 
 /* ==================== MOBILE ZERO-SCROLL PORTRAIT SHRINE ==================== */
@@ -718,41 +713,32 @@ a:focus-visible, button:focus-visible {
 
   .masthead {
     padding: 5px 10px;
-    box-shadow: 4px 4px 0 var(--ink);
+    box-shadow: 4px 4px 0 var(--purple);
   }
   .masthead__title {
-    font-size: clamp(19px, 5.8vw, 26px);
-    -webkit-text-stroke: 1.6px var(--ink);
-    text-shadow: 3px 3px 0 var(--red), 5px 5px 0 var(--ink);
+    font-size: clamp(16px, 4.9vw, 24px);
+    -webkit-text-stroke: 1.4px var(--ink);
+    text-shadow: 2px 2px 0 var(--purple), 4px 4px 0 var(--green);
   }
   .thought-cloud { display: none; }
-  .litho-chip { padding: 0 8px; height: 28px; }
+  .litho-chip--play { display: none; }
+  .litho-chip { padding: 0 7px; height: 26px; font-size: 9.5px; }
 
-  .cabinet {
-    padding: 7px;
-    gap: 6px;
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-  .marquee { padding: 5px 10px; box-shadow: 3px 3px 0 var(--ink); }
+  .cabinet { padding: 7px; gap: 6px; box-shadow: 4px 4px 0 var(--green); }
+  .marquee { padding: 5px 10px; box-shadow: 3px 3px 0 var(--green); }
   .marquee__game { font-size: clamp(14px, 4.4vw, 19px); }
   .crt-shell { padding: 6px; gap: 5px; }
-  .deck { padding: 5px 9px; box-shadow: 3px 3px 0 var(--ink); }
+  .deck { padding: 5px 9px; box-shadow: 3px 3px 0 var(--purple); }
   .coin-btn { display: none; }
 
-  .artifact {
-    padding: 7px;
-    gap: 5px;
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-  .nameplate { font-size: 10px; padding: 2px 6px; box-shadow: 2px 2px 0 var(--ink); }
+  .artifact { padding: 7px; gap: 5px; box-shadow: 4px 4px 0 var(--purple); }
+  .nameplate { font-size: 10px; padding: 2px 6px; box-shadow: 2px 2px 0 var(--green); }
   .beam-leds { display: none; }
   .calc-lcd-link { padding: 4px 6px; }
   .calc-lcd-num { font-size: 13px; }
   .ckey { font-size: 9px; }
   .code-links { gap: 4px; }
-  .octo-keycap { padding: 5px 4px; font-size: 9.5px; gap: 3px; box-shadow: 2px 2px 0 var(--red); }
-  .octo-keycap--hf { box-shadow: 2px 2px 0 var(--blue); }
-  .tennis-ball { width: clamp(44px, 14vw, 66px); height: clamp(44px, 14vw, 66px); }
+  .octo-keycap { padding: 5px 4px; font-size: 9.5px; gap: 3px; }
 }
 
 /* ==================== SHORT / LANDSCAPE PHONE COMPACT 3-COLUMN LAYOUT ==================== */
@@ -766,30 +752,28 @@ a:focus-visible, button:focus-visible {
       max(8px, env(safe-area-inset-left));
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.85fr) minmax(0, 0.85fr);
   }
-  .masthead { padding: 3px 10px; box-shadow: 3px 3px 0 var(--ink); }
-  .masthead__title { font-size: clamp(16px, 4.4vh, 24px); -webkit-text-stroke: 1.4px var(--ink); text-shadow: 2px 2px 0 var(--red), 4px 4px 0 var(--ink); }
+  .masthead { padding: 3px 10px; box-shadow: 3px 3px 0 var(--purple); }
+  .masthead__title { font-size: clamp(15px, 4.2vh, 22px); -webkit-text-stroke: 1.2px var(--ink); text-shadow: 2px 2px 0 var(--purple), 3px 3px 0 var(--green); }
   .thought-cloud { display: none; }
-  .litho-chip { height: 24px; padding: 0 7px; font-size: 10px; }
-  .cabinet { padding: 6px; gap: 5px; box-shadow: 4px 4px 0 var(--ink); }
-  .marquee { padding: 3px 8px; box-shadow: 2px 2px 0 var(--ink); }
+  .litho-chip { height: 24px; padding: 0 7px; font-size: 9.5px; }
+  .cabinet { padding: 6px; gap: 5px; box-shadow: 4px 4px 0 var(--green); }
+  .marquee { padding: 3px 8px; box-shadow: 2px 2px 0 var(--green); }
   .marquee__game { font-size: clamp(12px, 3.6vh, 17px); }
   .marquee__led { padding: 2px 6px; font-size: 9px; }
   .crt-shell { padding: 5px; gap: 4px; }
   .pip { width: 13px; height: 8px; }
-  .deck { padding: 4px 8px; box-shadow: 2px 2px 0 var(--ink); }
+  .deck { padding: 4px 8px; box-shadow: 2px 2px 0 var(--purple); }
   .stick-btn { width: 28px; height: 28px; }
-  .arc-btn { height: 26px; min-width: 28px; padding: 0 8px; font-size: 10px; box-shadow: 2px 2px 0 var(--ink); }
+  .arc-btn { height: 26px; min-width: 28px; padding: 0 8px; font-size: 10px; box-shadow: 2px 2px 0 var(--green); }
   .coin-btn { display: none; }
-  .artifact { padding: 5px; gap: 4px; box-shadow: 3px 3px 0 var(--ink); }
-  .nameplate { font-size: 9px; padding: 2px 5px; box-shadow: 2px 2px 0 var(--ink); }
+  .artifact { padding: 5px; gap: 4px; box-shadow: 3px 3px 0 var(--purple); }
+  .nameplate { font-size: 9px; padding: 2px 5px; box-shadow: 2px 2px 0 var(--green); }
   .beam-leds { display: none; }
   .calc-lcd-link { padding: 2px 5px; }
   .calc-lcd-num { font-size: 11px; }
   .ckey { font-size: 8.5px; }
   .code-links { gap: 4px; }
-  .octo-keycap { padding: 4px 3px; font-size: 8.5px; gap: 2px; box-shadow: 2px 2px 0 var(--red); }
-  .octo-keycap--hf { box-shadow: 2px 2px 0 var(--blue); }
-  .tennis-ball { width: 42px; height: 42px; }
+  .octo-keycap { padding: 4px 3px; font-size: 8.5px; gap: 2px; }
   .ace-sticker { display: none; }
 }
 
