@@ -52,13 +52,13 @@ FINGERPRINTED_META_KEYS = frozenset(
     }
 )
 
-TAG_RE = re.compile(r"<(link|script|meta)\b([^>]*?)(/?)>", re.IGNORECASE | re.DOTALL)
+TAG_RE = re.compile(r"<(link|script|meta|img|source)\b([^>]*?)(/?)>", re.IGNORECASE | re.DOTALL)
 ATTR_RE = re.compile(
     r"""([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)')""",
     re.DOTALL,
 )
 JS_REF_RE = re.compile(
-    r"""(['"])(\.\.?/[^'"\s]+?\.(?:js|json))(?:\?v=[a-zA-Z0-9_-]+)?\1"""
+    r"""(['"])((?:\.\.?/|/)[^'"\s]+?\.(?:js|json|webp|gif|png|jpe?g|svg))(?:\?v=[a-zA-Z0-9_-]+)?\1"""
 )
 
 
@@ -113,8 +113,8 @@ def with_version_query(raw_url: str, version: str) -> str:
 
 
 def stamp_js_graph(site_root: Path) -> int:
-    """Stamp relative JS/JSON imports in ``src/*.js`` and ``js/*.js`` until fixed point."""
-    js_files: list[Path] = []
+    """Stamp local JS/JSON/media asset refs in top-level, ``src/``, and ``js/`` JS files."""
+    js_files: list[Path] = sorted(site_root.glob("*.js"))
     for folder in ("src", "js"):
         d = site_root / folder
         if d.is_dir():
@@ -213,6 +213,31 @@ def stamp_html_files(site_root: Path) -> int:
             elif tag == "script":
                 if "src" in attrs:
                     attr_to_stamp = "src"
+            elif tag == "img":
+                if "src" in attrs:
+                    attr_to_stamp = "src"
+            elif tag == "source":
+                if "srcset" in attrs:
+                    raw_srcset = attrs["srcset"]
+                    parts = []
+                    srcset_changed = False
+                    for item in raw_srcset.split(","):
+                        stripped = item.strip()
+                        if not stripped:
+                            continue
+                        tokens = stripped.split()
+                        url_part = tokens[0]
+                        target = resolve_local_file(site_root, base, url_part)
+                        if target is not None:
+                            stamped_url = with_version_query(url_part, file_hash(target))
+                            if stamped_url != url_part:
+                                tokens[0] = stamped_url
+                                srcset_changed = True
+                                count += 1
+                        parts.append(" ".join(tokens))
+                    if srcset_changed:
+                        return _replace_attr_value(full_tag, "srcset", ", ".join(parts))
+                    return full_tag
             elif tag == "meta":
                 key = (attrs.get("property") or attrs.get("name") or "").lower()
                 if key in FINGERPRINTED_META_KEYS and "content" in attrs:
