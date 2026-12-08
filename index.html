@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <title>Brad Flaugher</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Brad Flaugher: psychedelic skeuomorphic arcade shrine of browser games, divid3, bf-12c, GitHub, and ClubLocker.">
-  <meta name="theme-color" content="#1c0836">
-  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Brad Flaugher: Roy Lichtenstein pop-art lithograph arcade & project gallery featuring browser games, divid3, bf-12c, GitHub, and ClubLocker.">
+  <meta name="theme-color" content="#ffd600">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://bradflaugher.com/">
 
   <!-- Favicons -->
@@ -26,36 +26,48 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bradflaugher.com/">
   <meta property="og:title" content="Brad Flaugher">
-  <meta property="og:description" content="Psychedelic skeuomorphic arcade shrine of Brad Flaugher's browser games, divid3, bf-12c, GitHub, and ClubLocker.">
+  <meta property="og:description" content="Pop-art lithograph arcade & project gallery: browser games, divid3, bf-12c, GitHub, and ClubLocker.">
   <meta property="og:image" content="https://bradflaugher.com/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Brad Flaugher psychedelic skeuomorphic arcade cabinet surrounded by divid3, bf-12c, GitHub, and ClubLocker.">
+  <meta property="og:image:alt" content="Lichtenstein pop-art lithograph page for Brad Flaugher featuring an arcade cabinet, divid3, bf-12c, GitHub, and ClubLocker.">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://bradflaugher.com/">
   <meta name="twitter:title" content="Brad Flaugher">
-  <meta name="twitter:description" content="Psychedelic skeuomorphic arcade shrine of Brad Flaugher's browser games, divid3, bf-12c, GitHub, and ClubLocker.">
+  <meta name="twitter:description" content="Pop-art lithograph arcade & project gallery: browser games, divid3, bf-12c, GitHub, and ClubLocker.">
   <meta name="twitter:image" content="https://bradflaugher.com/og.png">
-  <meta name="twitter:image:alt" content="Brad Flaugher psychedelic skeuomorphic arcade cabinet surrounded by divid3, bf-12c, GitHub, and ClubLocker.">
+  <meta name="twitter:image:alt" content="Lichtenstein pop-art lithograph page for Brad Flaugher featuring an arcade cabinet, divid3, bf-12c, GitHub, and ClubLocker.">
 
   <link rel="stylesheet" href="/site.css">
   <script src="/arcade.js" defer></script>
 </head>
 <body>
   <main class="shrine">
-    <!-- ==================== PSYCHEDELIC CHROME MASTHEAD ==================== -->
+    <!-- ==================== LICHTENSTEIN POP-ART MASTHEAD ==================== -->
     <header class="masthead">
-      <h1 class="masthead__title">BRAD FLAUGHER</h1>
+      <!-- Stylized flat Lichtenstein curling waves homage behind header -->
+      <svg class="masthead__wave" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 72 L0 44 Q90 8 190 42 T390 36 T610 44 T840 30 T1060 44 L1200 26 L1200 72 Z" fill="#0057b8" stroke="#111111" stroke-width="4"/>
+        <path d="M0 72 L0 56 Q110 34 220 58 T460 50 T700 58 T950 44 L1200 54 L1200 72 Z" fill="#2eb8f5" stroke="#111111" stroke-width="3.5"/>
+        <path d="M165 44 Q188 26 218 38 M575 46 Q604 28 632 42 M970 38 Q1000 22 1030 36" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+
+      <div class="masthead__left">
+        <h1 class="masthead__title">BRAD FLAUGHER</h1>
+        <button type="button" class="thought-cloud" id="brad-bubble" title="Tap for another pop-art quote">
+          "I'D RATHER SINK — THAN CALL BRAD!"
+        </button>
+      </div>
+
       <div class="masthead__tools">
-        <button type="button" class="gloss-chip" id="groovy-toggle" aria-pressed="false" title="Toggle psychedelic hue shift">🌈 <span>TRIP</span></button>
-        <a class="gloss-chip" href="https://github.com/bradflaugher/bradflaugher.com" rel="noopener" title="View source on GitHub">⚡ <span>SRC</span></a>
+        <a class="litho-chip" href="https://github.com/bradflaugher/bradflaugher.com" rel="noopener" title="View source on GitHub">SRC ↗</a>
       </div>
     </header>
 
-    <!-- ==================== CENTERPIECE: SKEUOMORPHIC ARCADE CABINET ==================== -->
+    <!-- ==================== CENTERPIECE: FLAT POP-ART ARCADE CABINET ==================== -->
     <section class="cabinet" id="arcade" aria-label="Browser Games Arcade Cabinet">
       <div class="marquee">
         <span class="marquee__game" id="marquee-title">Wurst Game</span>
@@ -71,7 +83,6 @@
           <span class="crt-play-pill" aria-hidden="true">PLAY ↗</span>
         </a>
         <div class="pip-strip" id="pip-strip" role="group" aria-label="Select browser game">
-          <!-- Upgraded to 9 interactive LED pips by arcade.js -->
           <a class="pip is-active" href="https://wurstgame.win" rel="noopener" aria-label="Wurst Game"></a>
           <a class="pip" href="https://shrewtrain.win" rel="noopener" aria-label="Shrew Train"></a>
           <a class="pip" href="https://lifeofgolf.win" rel="noopener" aria-label="Life of Golf"></a>
@@ -99,14 +110,10 @@
       </div>
     </section>
 
-    <!-- ==================== ARTIFACT 1: DIVID3 SEARCH PRISM ==================== -->
+    <!-- ==================== PANEL 1: DIVID3 SEARCH PRISM ==================== -->
     <section class="artifact artifact--divid3" aria-label="divid3 Search Router">
-      <span class="screw screw--tl" aria-hidden="true"></span>
-      <span class="screw screw--tr" aria-hidden="true"></span>
-      <span class="screw screw--bl" aria-hidden="true"></span>
-      <span class="screw screw--br" aria-hidden="true"></span>
       <div class="artifact__top">
-        <a class="nameplate" href="https://divid3.com" rel="noopener">÷3 DIVID3 ↗</a>
+        <a class="nameplate nameplate--white" href="https://divid3.com" rel="noopener">÷3 DIVID3 ↗</a>
       </div>
       <a class="prism-lens" href="https://divid3.com" rel="noopener" aria-label="Launch divid3.com search router">
         <picture style="display:block;width:100%;height:100%;">
@@ -121,19 +128,15 @@
       </div>
     </section>
 
-    <!-- ==================== ARTIFACT 2: BF-12C POCKET CALCULATOR ==================== -->
+    <!-- ==================== PANEL 2: BF-12C LITHO CALCULATOR ==================== -->
     <section class="artifact artifact--calc" aria-label="bf-12c Financial Calculator">
-      <span class="screw screw--tl" aria-hidden="true"></span>
-      <span class="screw screw--tr" aria-hidden="true"></span>
-      <span class="screw screw--bl" aria-hidden="true"></span>
-      <span class="screw screw--br" aria-hidden="true"></span>
       <div class="artifact__top">
         <a class="nameplate" href="https://bradflaugher.github.io/bf-12c/" rel="noopener">BF-12C ↗</a>
       </div>
       <div class="calc-lcd-link">
         <output class="calc-lcd-num" id="bf12c-lcd" aria-live="polite" aria-atomic="true">-1,580.17</output>
       </div>
-      <div class="calc-pad" role="group" aria-label="bf-12c tactile preview keys">
+      <div class="calc-pad" role="group" aria-label="bf-12c preview keys">
         <button type="button" class="ckey" data-ckey="n">n</button>
         <button type="button" class="ckey" data-ckey="i">i</button>
         <button type="button" class="ckey" data-ckey="PV">PV</button>
@@ -149,16 +152,12 @@
       </div>
     </section>
 
-    <!-- ==================== ARTIFACT 3: GITHUB MECHANICAL MACRO-PAD ==================== -->
+    <!-- ==================== PANEL 3: GITHUB BEN-DAY CODE HQ ==================== -->
     <section class="artifact artifact--github" aria-label="GitHub Code HQ">
-      <span class="screw screw--tl" aria-hidden="true"></span>
-      <span class="screw screw--tr" aria-hidden="true"></span>
-      <span class="screw screw--bl" aria-hidden="true"></span>
-      <span class="screw screw--br" aria-hidden="true"></span>
       <div class="artifact__top">
-        <a class="nameplate" href="https://github.com/bradflaugher" rel="me noopener">CODE HQ ↗</a>
+        <a class="nameplate nameplate--red" href="https://github.com/bradflaugher" rel="me noopener">CODE HQ ↗</a>
       </div>
-      <div class="led-matrix" id="gh-matrix" title="Tap LEDs" aria-hidden="true">
+      <div class="led-matrix" id="gh-matrix" title="Tap Ben-Day dots" aria-hidden="true">
         <span class="led-cell l1"></span><span class="led-cell l3"></span><span class="led-cell l2"></span><span class="led-cell l3"></span><span class="led-cell l1"></span><span class="led-cell l2"></span><span class="led-cell l3"></span>
         <span class="led-cell l2"></span><span class="led-cell l1"></span><span class="led-cell l3"></span><span class="led-cell l2"></span><span class="led-cell l3"></span><span class="led-cell l1"></span><span class="led-cell l2"></span>
         <span class="led-cell l3"></span><span class="led-cell l2"></span><span class="led-cell l1"></span><span class="led-cell l3"></span><span class="led-cell l2"></span><span class="led-cell l3"></span><span class="led-cell l1"></span>
@@ -171,30 +170,29 @@
       </a>
     </section>
 
-    <!-- ==================== ARTIFACT 4: TENNIS & CLUBLOCKER MEDALLION ==================== -->
+    <!-- ==================== PANEL 4: TENNIS & CLUBLOCKER POP-ART PANEL ==================== -->
     <section class="artifact artifact--tennis" aria-label="Tennis and ClubLocker">
-      <span class="screw screw--tl" aria-hidden="true"></span>
-      <span class="screw screw--tr" aria-hidden="true"></span>
-      <span class="screw screw--bl" aria-hidden="true"></span>
-      <span class="screw screw--br" aria-hidden="true"></span>
       <div class="artifact__top">
         <a class="nameplate" href="https://clublocker.com/users/387908" rel="me noopener">CLUBLOCKER ↗</a>
       </div>
       <a class="court-link" href="https://clublocker.com/users/387908" rel="me noopener" aria-label="Brad Flaugher on ClubLocker">
         <span class="ace-sticker" aria-hidden="true">ACE!</span>
-        <svg class="tennis-ball" viewBox="0 0 120 120" role="img" aria-label="3D optic-yellow tennis ball">
+        <svg class="tennis-ball" viewBox="0 0 120 120" role="img" aria-label="Flat pop-art lithograph tennis ball">
           <defs>
-            <radialGradient id="tb-grad" cx="35%" cy="28%" r="68%">
-              <stop offset="0%" stop-color="#f7ff8c"/>
-              <stop offset="45%" stop-color="#ccff00"/>
-              <stop offset="82%" stop-color="#88c200"/>
-              <stop offset="100%" stop-color="#4e7800"/>
-            </radialGradient>
+            <pattern id="ball-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+              <circle cx="3.5" cy="3.5" r="1.6" fill="#111111" opacity="0.22"/>
+            </pattern>
           </defs>
-          <circle cx="60" cy="60" r="52" fill="url(#tb-grad)" stroke="#12091c" stroke-width="5"/>
-          <path d="M22 25 C46 42, 46 78, 22 95" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
-          <path d="M98 25 C74 42, 74 78, 98 95" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
-          <ellipse cx="43" cy="36" rx="14" ry="8" fill="#ffffff" opacity="0.34" transform="rotate(-28 43 36)"/>
+          <!-- Flat pop-art comic shadow -->
+          <circle cx="66" cy="66" r="49" fill="#111111"/>
+          <!-- Flat optic-volt ball + halftone shadow crescent -->
+          <circle cx="58" cy="58" r="49" fill="#d8ee26" stroke="#111111" stroke-width="5"/>
+          <path d="M92 24 A49 49 0 0 1 24 92 A44 44 0 0 0 92 24 Z" fill="url(#ball-dots)"/>
+          <!-- Bold white comic seams -->
+          <path d="M22 24 C45 41, 45 75, 22 92" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="round"/>
+          <path d="M22 24 C45 41, 45 75, 22 92" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M94 24 C71 41, 71 75, 94 92" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="round"/>
+          <path d="M94 24 C71 41, 71 75, 94 92" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
         </svg>
       </a>
     </section>
