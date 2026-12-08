@@ -361,8 +361,10 @@
 
   if (crtSlot && rail) {
     let index = 0;
-    let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused = reducedMotion;
     let hovered = false;
+    let focused = false;
     let timer = null;
 
     const cartridges = GAMES.map((game, i) => {
@@ -389,7 +391,21 @@
       window.setTimeout(() => joystick.classList.remove(cls), 220);
     }
 
-    function showGame(nextIdx, userTriggered) {
+    function scrollCartridgeIntoRail(btn, smooth) {
+      if (!rail || !btn) return;
+      const railRect = rail.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const targetLeft = rail.scrollLeft + (btnRect.left - railRect.left) - (rail.clientWidth - btnRect.width) / 2;
+      const maxLeft = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      const clamped = Math.max(0, Math.min(maxLeft, targetLeft));
+      if (typeof rail.scrollTo === 'function') {
+        rail.scrollTo({ left: clamped, behavior: smooth ? 'smooth' : 'auto' });
+      } else {
+        rail.scrollLeft = clamped;
+      }
+    }
+
+    function showGame(nextIdx, shouldScroll) {
       index = (nextIdx + GAMES.length) % GAMES.length;
       const game = GAMES[index];
       crtSlot.innerHTML = game.scene;
@@ -414,8 +430,8 @@
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
 
-      if (userTriggered && cartridges[index]) {
-        cartridges[index].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      if (shouldScroll && cartridges[index]) {
+        scrollCartridgeIntoRail(cartridges[index], !reducedMotion);
       }
     }
 
@@ -428,8 +444,8 @@
     function startTimer() {
       if (timer) window.clearInterval(timer);
       timer = window.setInterval(() => {
-        if (!paused && !hovered) {
-          showGame(index + 1, false);
+        if (!paused && !hovered && !focused) {
+          showGame(index + 1, true);
         }
       }, 4200);
     }
@@ -455,9 +471,9 @@
     if (arcadePanel) {
       arcadePanel.addEventListener('mouseenter', () => { hovered = true; });
       arcadePanel.addEventListener('mouseleave', () => { hovered = false; });
-      arcadePanel.addEventListener('focusin', () => { hovered = true; });
+      arcadePanel.addEventListener('focusin', () => { focused = true; });
       arcadePanel.addEventListener('focusout', (e) => {
-        if (!arcadePanel.contains(e.relatedTarget)) hovered = false;
+        if (!arcadePanel.contains(e.relatedTarget)) focused = false;
       });
       arcadePanel.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft') {
