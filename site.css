@@ -611,23 +611,38 @@ a:focus-visible, button:focus-visible {
 .led-cell.l3 { background: var(--red); }
 .led-matrix.is-pulsing .led-cell { transform: scale(1.18); background: var(--yellow); }
 
-.octo-keycap {
+.code-links {
   flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.octo-keycap {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: clamp(6px, 1vh, 10px) 12px;
+  gap: 6px;
+  padding: clamp(6px, 1vh, 10px) 8px;
   border: 3.5px solid var(--ink);
   background: var(--ink);
   color: var(--white);
-  font: 900 clamp(12px, 1.3vw, 15px)/1 var(--display);
-  letter-spacing: 0.06em;
+  font: 900 clamp(11px, 1.2vw, 14px)/1 var(--display);
+  letter-spacing: 0.05em;
   box-shadow: 4px 4px 0 var(--red);
   transition: transform 0.08s ease;
+  white-space: nowrap;
 }
 .octo-keycap:hover { background: var(--blue); }
 .octo-keycap:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--red); }
+
+.octo-keycap--hf {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+.octo-keycap--hf:hover { background: var(--cyan); color: var(--ink); }
+.octo-keycap--hf:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--blue); }
 
 /* ==================== ARTIFACT 4: TENNIS & CLUBLOCKER POP-ART PANEL ==================== */
 .artifact--tennis {
@@ -728,7 +743,9 @@ a:focus-visible, button:focus-visible {
   .calc-lcd-link { padding: 4px 6px; }
   .calc-lcd-num { font-size: 13px; }
   .ckey { font-size: 9px; }
-  .octo-keycap { padding: 5px 8px; font-size: 11px; }
+  .code-links { gap: 4px; }
+  .octo-keycap { padding: 5px 4px; font-size: 9.5px; gap: 3px; box-shadow: 2px 2px 0 var(--red); }
+  .octo-keycap--hf { box-shadow: 2px 2px 0 var(--blue); }
   .tennis-ball { width: clamp(44px, 14vw, 66px); height: clamp(44px, 14vw, 66px); }
 }
 
@@ -763,7 +780,9 @@ a:focus-visible, button:focus-visible {
   .calc-lcd-link { padding: 2px 5px; }
   .calc-lcd-num { font-size: 11px; }
   .ckey { font-size: 8.5px; }
-  .octo-keycap { padding: 4px 6px; font-size: 10px; }
+  .code-links { gap: 4px; }
+  .octo-keycap { padding: 4px 3px; font-size: 8.5px; gap: 2px; box-shadow: 2px 2px 0 var(--red); }
+  .octo-keycap--hf { box-shadow: 2px 2px 0 var(--blue); }
   .tennis-ball { width: 42px; height: 42px; }
   .ace-sticker { display: none; }
 }
