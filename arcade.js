@@ -13,7 +13,7 @@
     { title: 'post-training', url: 'https://post-training.win', media: '/media/post-training.webp', still: '/media/stills/post-training.webp', alt: 'post-training: 11.8M browser language model word game' }
   ];
 
-  // --- 1. Skeuomorphic Arcade Cabinet ---
+  // --- 1. Pop-Art Arcade Cabinet ---
   const cabinet = document.getElementById('arcade');
   const marqueeTitle = document.getElementById('marquee-title');
   const marqueeLed = document.getElementById('marquee-led-text');
@@ -166,23 +166,29 @@
     });
   });
 
-  // --- 3. Tactile GitHub LED Matrix Pulse ---
+  // --- 3. GitHub Ben-Day Dot Matrix Pulse ---
   const ledMatrix = document.getElementById('gh-matrix');
   if (ledMatrix) {
     let pulseTimer = null;
     ledMatrix.addEventListener('click', () => {
       ledMatrix.classList.add('is-pulsing');
       if (pulseTimer) window.clearTimeout(pulseTimer);
-      pulseTimer = window.setTimeout(() => ledMatrix.classList.remove('is-pulsing'), 450);
+      pulseTimer = window.setTimeout(() => ledMatrix.classList.remove('is-pulsing'), 420);
     });
   }
 
-  // --- 4. Psychedelic Groovy Mode Toggle ---
-  const groovyBtn = document.getElementById('groovy-toggle');
-  if (groovyBtn) {
-    groovyBtn.addEventListener('click', () => {
-      const active = document.body.classList.toggle('is-groovy');
-      groovyBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  // --- 4. Lichtenstein "Drowning Girl" Thought-Cloud Easter Egg ---
+  const bubble = document.getElementById('brad-bubble');
+  if (bubble) {
+    const quips = [
+      '"I\'D RATHER SINK — THAN CALL BRAD!"',
+      '"WAIT… BRAD BUILT AN ARCADE?!"',
+      '"OKAY FINE — CALL BRAD FOR HELP!"'
+    ];
+    let q = 0;
+    bubble.addEventListener('click', () => {
+      q = (q + 1) % quips.length;
+      bubble.textContent = quips[q];
     });
   }
 })();
