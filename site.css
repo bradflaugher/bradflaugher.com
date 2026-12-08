@@ -789,7 +789,7 @@ a:focus-visible, button:focus-visible {
 }
 
 /* ==================== MOBILE ZERO-SCROLL PORTRAIT SHRINE ==================== */
-@media (max-width: 759px) {
+@media (max-width: 759px) and (min-height: 501px) {
   .shrine {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1.48fr) minmax(0, 0.72fr) minmax(0, 0.72fr);
@@ -855,6 +855,43 @@ a:focus-visible, button:focus-visible {
   .ckey { font-size: 9px; }
   .octo-keycap { padding: 5px 8px; font-size: 11px; }
   .tennis-ball { width: clamp(44px, 14vw, 66px); height: clamp(44px, 14vw, 66px); }
+}
+
+/* ==================== SHORT / LANDSCAPE PHONE COMPACT 3-COLUMN LAYOUT ==================== */
+@media (max-height: 500px) {
+  .shrine {
+    gap: 6px;
+    padding:
+      max(6px, env(safe-area-inset-top))
+      max(8px, env(safe-area-inset-right))
+      max(6px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.85fr) minmax(0, 0.85fr);
+  }
+  .masthead { padding: 3px 10px; }
+  .masthead__title { font-size: clamp(16px, 4.4vh, 24px); -webkit-text-stroke: 1.2px var(--ink); text-shadow: 2px 2px 0 var(--magenta), 3px 3px 0 var(--ink); }
+  .gloss-chip { height: 24px; padding: 0 7px; font-size: 10px; }
+  .gloss-chip span { display: none; }
+  .cabinet { padding: 6px; gap: 5px; border-radius: 14px; }
+  .marquee { padding: 3px 8px; }
+  .marquee__game { font-size: clamp(12px, 3.6vh, 17px); }
+  .marquee__led { padding: 2px 6px; font-size: 9px; }
+  .crt-shell { padding: 5px; gap: 4px; }
+  .pip { width: 13px; height: 8px; }
+  .deck { padding: 4px 8px; }
+  .stick-btn { width: 28px; height: 28px; }
+  .arc-btn { height: 26px; min-width: 28px; padding: 0 8px; font-size: 10px; }
+  .coin-btn { display: none; }
+  .artifact { padding: 5px; gap: 4px; border-radius: 12px; }
+  .screw { display: none; }
+  .nameplate { font-size: 9px; padding: 2px 5px; }
+  .beam-leds { display: none; }
+  .calc-lcd-link { padding: 2px 5px; }
+  .calc-lcd-num { font-size: 11px; }
+  .ckey { font-size: 8.5px; }
+  .octo-keycap { padding: 4px 6px; font-size: 10px; }
+  .tennis-ball { width: 42px; height: 42px; }
+  .ace-sticker { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

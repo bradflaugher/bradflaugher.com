@@ -2,15 +2,15 @@
   'use strict';
 
   const GAMES = [
-    { title: 'Wurst Game', url: 'https://wurstgame.win', media: '/media/wurst-game.webp', alt: 'Wurst Game: 3D Bavarian grilling puzzle gameplay' },
-    { title: 'Shrew Train', url: 'https://shrewtrain.win', media: '/media/shrew-train.webp', alt: 'Shrew Train: nocturnal forest cantilever puzzle gameplay' },
-    { title: 'Life of Golf', url: 'https://lifeofgolf.win', media: '/media/life-of-golf.webp', alt: 'Life of Golf: isometric 3D golf puzzle card gameplay' },
-    { title: 'FART BUBBLE', url: 'https://fartbubble.win', media: '/media/fartbubble.webp', alt: 'FART BUBBLE: ninja Sewer Pig arcade climber gameplay' },
-    { title: 'Sneaky Sneaky', url: 'https://sneakysneaky.win', media: '/media/sneaky-sneaky.webp', alt: 'Sneaky Sneaky: HD-2D comic-book stealth puzzle gameplay' },
-    { title: 'Open World', url: 'https://open-world.win', media: '/media/open-world-web.webp', alt: 'Open World Web: Game Boy Color coastal exploration gameplay' },
-    { title: 'Pip Pip Pow!', url: 'https://pippippow.win', media: '/media/pip-pip-pow.webp', alt: 'Pip Pip Pow!: domino logic puzzle gameplay' },
-    { title: 'Box-Ticker Chess', url: 'https://boxtickerchess.win', media: '/media/box-ticker-chess.webp', alt: 'Box-Ticker Chess: Three-Check chess gameplay' },
-    { title: 'post-training', url: 'https://post-training.win', media: '/media/post-training.webp', alt: 'post-training: 11.8M browser language model word game' }
+    { title: 'Wurst Game', url: 'https://wurstgame.win', media: '/media/wurst-game.webp', still: '/media/stills/wurst-game.webp', alt: 'Wurst Game: 3D Bavarian grilling puzzle gameplay' },
+    { title: 'Shrew Train', url: 'https://shrewtrain.win', media: '/media/shrew-train.webp', still: '/media/stills/shrew-train.webp', alt: 'Shrew Train: nocturnal forest cantilever puzzle gameplay' },
+    { title: 'Life of Golf', url: 'https://lifeofgolf.win', media: '/media/life-of-golf.webp', still: '/media/stills/life-of-golf.webp', alt: 'Life of Golf: isometric 3D golf puzzle card gameplay' },
+    { title: 'FART BUBBLE', url: 'https://fartbubble.win', media: '/media/fartbubble.webp', still: '/media/stills/fartbubble.webp', alt: 'FART BUBBLE: ninja Sewer Pig arcade climber gameplay' },
+    { title: 'Sneaky Sneaky', url: 'https://sneakysneaky.win', media: '/media/sneaky-sneaky.webp', still: '/media/stills/sneaky-sneaky.webp', alt: 'Sneaky Sneaky: HD-2D comic-book stealth puzzle gameplay' },
+    { title: 'Open World', url: 'https://open-world.win', media: '/media/open-world-web.webp', still: '/media/stills/open-world-web.webp', alt: 'Open World Web: Game Boy Color coastal exploration gameplay' },
+    { title: 'Pip Pip Pow!', url: 'https://pippippow.win', media: '/media/pip-pip-pow.webp', still: '/media/stills/pip-pip-pow.webp', alt: 'Pip Pip Pow!: domino logic puzzle gameplay' },
+    { title: 'Box-Ticker Chess', url: 'https://boxtickerchess.win', media: '/media/box-ticker-chess.webp', still: '/media/stills/box-ticker-chess.webp', alt: 'Box-Ticker Chess: Three-Check chess gameplay' },
+    { title: 'post-training', url: 'https://post-training.win', media: '/media/post-training.webp', still: '/media/stills/post-training.webp', alt: 'post-training: 11.8M browser language model word game' }
   ];
 
   // --- 1. Skeuomorphic Arcade Cabinet ---
@@ -18,6 +18,7 @@
   const marqueeTitle = document.getElementById('marquee-title');
   const marqueeLed = document.getElementById('marquee-led-text');
   const crtLink = document.getElementById('crt-link');
+  const crtStill = document.getElementById('crt-still');
   const crtImg = document.getElementById('crt-media');
   const playBtn = document.getElementById('arcade-play');
   const prevBtn = document.getElementById('arcade-prev');
@@ -63,7 +64,8 @@
     function showGame(nextIdx) {
       idx = (nextIdx + GAMES.length) % GAMES.length;
       const game = GAMES[idx];
-      crtImg.src = game.media;
+      if (crtStill) crtStill.srcset = game.still;
+      crtImg.src = reducedMotion ? game.still : game.media;
       crtImg.alt = game.alt;
       if (marqueeTitle) marqueeTitle.textContent = game.title;
       if (crtLink) {

@@ -64,7 +64,10 @@
 
       <div class="crt-shell">
         <a class="crt-link" id="crt-link" href="https://wurstgame.win" rel="noopener" aria-label="Play Wurst Game">
-          <img class="crt-media" id="crt-media" src="/media/wurst-game.webp" alt="Wurst Game: 3D Bavarian grilling puzzle gameplay">
+          <picture id="crt-picture" style="display:block;width:100%;height:100%;">
+            <source id="crt-still" srcset="/media/stills/wurst-game.webp" media="(prefers-reduced-motion: reduce)">
+            <img class="crt-media" id="crt-media" src="/media/wurst-game.webp" alt="Wurst Game: 3D Bavarian grilling puzzle gameplay">
+          </picture>
           <span class="crt-play-pill" aria-hidden="true">PLAY ↗</span>
         </a>
         <div class="pip-strip" id="pip-strip" role="group" aria-label="Select browser game">
@@ -106,7 +109,10 @@
         <a class="nameplate" href="https://divid3.com" rel="noopener">÷3 DIVID3 ↗</a>
       </div>
       <a class="prism-lens" href="https://divid3.com" rel="noopener" aria-label="Launch divid3.com search router">
-        <img src="/media/divid3.webp" alt="divid3 routing search queries live in the browser">
+        <picture style="display:block;width:100%;height:100%;">
+          <source srcset="/media/stills/divid3.webp" media="(prefers-reduced-motion: reduce)">
+          <img src="/media/divid3.webp" alt="divid3 routing search queries live in the browser">
+        </picture>
       </a>
       <div class="beam-leds" aria-hidden="true">
         <span class="beam-led beam-led--a">MAPS</span>
@@ -124,9 +130,9 @@
       <div class="artifact__top">
         <a class="nameplate" href="https://bradflaugher.github.io/bf-12c/" rel="noopener">BF-12C ↗</a>
       </div>
-      <a class="calc-lcd-link" href="https://bradflaugher.github.io/bf-12c/" rel="noopener" aria-label="Open bf-12c financial calculator site">
-        <span class="calc-lcd-num" id="bf12c-lcd">-1,580.17</span>
-      </a>
+      <div class="calc-lcd-link">
+        <output class="calc-lcd-num" id="bf12c-lcd" aria-live="polite" aria-atomic="true">-1,580.17</output>
+      </div>
       <div class="calc-pad" role="group" aria-label="bf-12c tactile preview keys">
         <button type="button" class="ckey" data-ckey="n">n</button>
         <button type="button" class="ckey" data-ckey="i">i</button>
