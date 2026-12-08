@@ -79,6 +79,7 @@ a:focus-visible, button:focus-visible {
   height: 100%;
   max-width: 1440px;
   margin: 0 auto;
+  touch-action: pan-y;
   padding:
     max(clamp(8px, 1.4vh, 16px), env(safe-area-inset-top))
     max(clamp(8px, 1.5vw, 18px), env(safe-area-inset-right))
