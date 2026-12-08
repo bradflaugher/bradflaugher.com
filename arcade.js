@@ -257,7 +257,7 @@
     function commitEntry() {
       if (entry === '') return;
       const parsed = parseFloat(entry);
-      stack[0] = Number.isFinite(parsed) ? parsed : 0;
+      stack[0] = Number.isFinite(parsed) ? parsed : NaN;
       entry = '';
     }
 
@@ -552,7 +552,7 @@
         entry = '';
         stack[0] = 0;
         lift = false;
-        tvmDirty = false;
+        tvmDirty = true;
         render();
         return;
       }
