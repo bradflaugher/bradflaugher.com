@@ -659,7 +659,7 @@
   if (bubble) {
     const quips = [
       '"I\'D RATHER SINK — THAN CALL BRAD!"',
-      '"WAIT… BRAD BUILT AN ARCADE?!"',
+      '"WAIT… BRAD DID ALL THIS?!"',
       '"OKAY FINE — CALL BRAD FOR HELP!"'
     ];
     let q = 0;
