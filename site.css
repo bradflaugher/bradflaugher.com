@@ -88,7 +88,7 @@ a:focus-visible, button:focus-visible {
   display: grid;
   gap: clamp(8px, 1.3vmin, 15px);
   grid-template-columns: minmax(0, 0.75fr) minmax(0, 2.45fr) minmax(0, 0.75fr);
-  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
   grid-template-areas:
     "head head head"
     "divid3 arcade github"
@@ -243,9 +243,11 @@ a:focus-visible, button:focus-visible {
   grid-area: arcade;
   min-width: 0;
   min-height: 0;
+  container-type: size;
+  container-name: cabinet;
   display: flex;
   flex-direction: column;
-  gap: clamp(6px, 1vh, 10px);
+  gap: clamp(6px, 1vh, 11px);
   padding: clamp(8px, 1.3vmin, 14px);
   border: 3.5px solid var(--border-hc);
   background-color: var(--bg);
@@ -300,9 +302,9 @@ a:focus-visible, button:focus-visible {
   background: var(--green);
 }
 
-/* Crisp Inked CRT Frame */
+/* Crisp Inked CRT Frame (wraps tightly around the 16:10 screen) */
 .crt-shell {
-  flex: 1 1 0;
+  flex: 0 1 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -314,18 +316,18 @@ a:focus-visible, button:focus-visible {
 }
 
 .crt-stage {
-  flex: 1 1 0;
+  flex: none;
   min-height: 0;
   width: 100%;
-  container-type: size;
   display: grid;
   place-items: center;
 }
 
 .crt-link {
   position: relative;
-  width: min(100cqw, calc(100cqh * 1.6));
-  height: min(100cqh, calc(100cqw / 1.6));
+  width: min(100%, calc((100cqh - 175px) * 1.6));
+  height: auto;
+  aspect-ratio: 16 / 10;
   display: block;
   border: 2.5px solid var(--green);
   overflow: hidden;
@@ -384,12 +386,13 @@ a:focus-visible, button:focus-visible {
 
 /* High-Contrast Arcade Control Deck */
 .deck {
-  flex: none;
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(6px, 1vw, 12px);
-  padding: clamp(6px, 1vh, 10px) clamp(10px, 1.4vw, 16px);
+  gap: clamp(8px, 1.2vw, 16px);
+  padding: clamp(8px, 1.4vh, 18px) clamp(12px, 1.8vw, 24px);
   border: 3px solid var(--white);
   background-color: var(--bg);
   background-image: radial-gradient(circle, rgba(0, 255, 65, 0.2) 1.5px, transparent 1.6px);
@@ -400,10 +403,10 @@ a:focus-visible, button:focus-visible {
 /* High-Contrast Joystick */
 .stick-btn {
   position: relative;
-  width: clamp(38px, 5vmin, 46px);
-  height: clamp(38px, 5vmin, 46px);
+  width: clamp(44px, 6vmin, 60px);
+  height: clamp(44px, 6vmin, 60px);
   border-radius: 50%;
-  border: 2.5px solid var(--white);
+  border: 3px solid var(--white);
   background: var(--bg);
   box-shadow: 3px 3px 0 var(--purple);
   display: grid;
@@ -426,7 +429,7 @@ a:focus-visible, button:focus-visible {
 .deck-buttons {
   display: flex;
   align-items: center;
-  gap: clamp(6px, 0.9vw, 10px);
+  gap: clamp(8px, 1.1vw, 14px);
 }
 
 /* High-Contrast Pushbuttons (Single PLAY button!) */
@@ -434,11 +437,11 @@ a:focus-visible, button:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: clamp(34px, 4.4vh, 42px);
-  min-width: clamp(36px, 4.6vw, 46px);
-  padding: 0 clamp(9px, 1.2vw, 14px);
+  height: clamp(38px, 5.2vh, 52px);
+  min-width: clamp(42px, 5.2vw, 56px);
+  padding: 0 clamp(11px, 1.4vw, 18px);
   border: 2.5px solid var(--white);
-  font: 900 clamp(11px, 1.2vw, 14px)/1 var(--display);
+  font: 900 clamp(13px, 1.4vw, 17px)/1 var(--display);
   letter-spacing: 0.05em;
   color: var(--white);
   background: var(--purple);
@@ -451,24 +454,129 @@ a:focus-visible, button:focus-visible {
 .arc-btn--play {
   background: var(--green);
   color: var(--ink);
-  padding: 0 clamp(14px, 1.8vw, 22px);
-  box-shadow: 3px 3px 0 var(--purple);
+  font-size: clamp(15px, 1.8vw, 22px);
+  padding: 0 clamp(22px, 3vw, 42px);
+  box-shadow: 4px 4px 0 var(--purple);
 }
 .arc-btn--play:hover { background: var(--yellow); color: var(--ink); }
 
 .coin-btn {
   flex: none;
-  height: clamp(32px, 4vh, 38px);
-  padding: 0 9px;
+  height: clamp(36px, 4.8vh, 46px);
+  padding: 0 12px;
   border: 2.5px solid var(--white);
   background: var(--bg);
   color: var(--yellow);
-  font: 700 10.5px/1 var(--pixel);
+  font: 700 clamp(11px, 1.1vw, 13px)/1 var(--pixel);
   box-shadow: 3px 3px 0 var(--purple);
   cursor: pointer;
 }
 .coin-btn:hover { background: var(--purple); color: var(--white); }
 .coin-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--purple); }
+
+/* Lower Cabinet Front (Coin Door + Speaker Grilles — revealed on taller desktop windows) */
+.cabinet-lower {
+  display: none;
+  flex: 1 1 0;
+  min-height: 0;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: clamp(10px, 1.6vw, 20px);
+  padding: clamp(10px, 1.6vh, 18px) clamp(12px, 2vw, 26px);
+  border: 3px solid var(--white);
+  background-color: #08060c;
+  background-image:
+    linear-gradient(180deg, rgba(128, 0, 255, 0.16) 0%, transparent 26%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.08) 1.3px, transparent 1.4px);
+  background-size: 100% 100%, 10px 10px;
+}
+
+.speaker-grille {
+  flex: 1 1 0;
+  max-width: 170px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(6px, 1.1vh, 11px);
+  padding: 8px 10px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  background: #000000;
+}
+.speaker-grille span {
+  display: block;
+  height: clamp(4px, 0.7vh, 7px);
+  background: var(--purple);
+  border: 1.5px solid var(--white);
+}
+
+.coin-door {
+  flex: 0 1 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.2vh, 14px);
+  padding: clamp(8px, 1.2vh, 14px) clamp(14px, 2vw, 24px);
+  border: 3px solid var(--white);
+  background: #121018;
+  box-shadow: 4px 4px 0 var(--green);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.coin-door:hover { background: #1c1726; transform: translate(-1px, -1px); }
+.coin-door:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--green); }
+
+.coin-door__slots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.8vw, 22px);
+}
+.coin-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(38px, 4.4vw, 52px);
+  height: clamp(44px, 5.2vh, 58px);
+  border: 2.5px solid var(--white);
+  background: #c81d25;
+  color: var(--yellow);
+  font: 700 clamp(11px, 1.2vw, 14px)/1 var(--pixel);
+  box-shadow: inset 0 0 0 2px #000000, 2px 2px 0 #000000;
+}
+.coin-door__label {
+  font: 700 clamp(10px, 1vw, 12px)/1 var(--pixel);
+  letter-spacing: 0.12em;
+  color: var(--green);
+  padding: 3px 8px;
+  border: 2px solid var(--green);
+  background: #000000;
+}
+
+@container cabinet (min-height: 700px) {
+  .crt-link {
+    width: min(100%, calc((100cqh - 285px) * 1.6));
+  }
+  .deck {
+    flex: 0 0 auto;
+    padding: clamp(12px, 2vh, 22px) clamp(16px, 2.2vw, 28px);
+  }
+  .stick-btn {
+    width: clamp(50px, 6.6vmin, 66px);
+    height: clamp(50px, 6.6vmin, 66px);
+  }
+  .arc-btn {
+    height: clamp(44px, 5.6vh, 56px);
+    min-width: clamp(48px, 5.6vw, 62px);
+  }
+  .arc-btn--play {
+    font-size: clamp(17px, 2vw, 24px);
+    padding: 0 clamp(28px, 3.6vw, 48px);
+  }
+  .cabinet-lower {
+    display: flex;
+  }
+}
 
 /* ==================== PANEL 1: DIVID3 (STARK BLACK & WHITE) ==================== */
 .artifact--divid3 {
@@ -478,6 +586,7 @@ a:focus-visible, button:focus-visible {
   background-size: 9px 9px;
   padding: clamp(8px, 1.2vmin, 13px);
   gap: 7px;
+  justify-content: space-between;
 }
 
 .artifact__top {
@@ -490,7 +599,9 @@ a:focus-visible, button:focus-visible {
 
 .prism-lens {
   position: relative;
-  flex: 1 1 0;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 360 / 194;
   min-height: 0;
   display: block;
   border: 2.5px solid #ffffff;
@@ -513,19 +624,22 @@ a:focus-visible, button:focus-visible {
 .beam-led {
   flex: 1;
   text-align: center;
-  padding: 3px 4px;
+  padding: 4px 4px;
   border: 2px solid #ffffff;
-  font: 700 9.5px/1 var(--pixel);
-  color: #ffffff;
-  background: #000000;
+  font: 700 clamp(6.5px, 0.72vw, 9.5px)/1.15 var(--pixel);
+  letter-spacing: 0.02em;
+  color: #000000;
+  background: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.beam-led--a { background: #ffffff; color: #000000; }
-.beam-led--b { background: #000000; color: #ffffff; }
-.beam-led--c { background: #ffffff; color: #000000; }
 
 /* ==================== PANEL 2: BF-12C AUTHENTIC COLOR SCHEME (PRESERVED!) ==================== */
 .artifact--calc {
   grid-area: calc;
+  container-type: size;
+  container-name: calc;
   background:
     linear-gradient(180deg, #d8ae48 0 18%, #111111 18% 19.5%, #201d1a 19.5% 100%);
   padding: clamp(8px, 1.2vmin, 13px);
@@ -554,21 +668,25 @@ a:focus-visible, button:focus-visible {
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(3, minmax(0, 1fr));
-  gap: clamp(4px, 0.7vmin, 6px);
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: clamp(4px, 0.65vmin, 6px);
 }
 
 .ckey {
   border: 2.5px solid #111111;
   background: #36312d;
   color: #f7f1e1;
-  font: 700 clamp(10px, 1.1vw, 12px)/1 var(--pixel);
+  font: 700 clamp(10px, 1.05vw, 12px)/1 var(--pixel);
   cursor: pointer;
   box-shadow: 2px 2px 0 #111111;
   transition: transform 0.08s ease;
 }
 .ckey:hover { background: #4a433d; }
 .ckey:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #111111; }
+.ckey--num { background: #26221f; color: #ffffff; }
+.ckey--num:hover { background: #3b3530; }
+.ckey--op { background: #2e2925; color: #f3d27a; }
+.ckey--op:hover { background: #433c36; }
 .ckey--f { background: #f08a18; color: #111111; }
 .ckey--f:hover { background: #ff9d2e; }
 .ckey--g { background: #35b8e8; color: #111111; }
@@ -581,6 +699,15 @@ a:focus-visible, button:focus-visible {
   text-decoration: none;
 }
 
+@container calc (max-height: 299px) {
+  .calc-pad {
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+  .ckey--extra {
+    display: none;
+  }
+}
+
 /* ==================== PANEL 3: GITHUB GREEN CONTRIBUTION VIEW (PRESERVED!) ==================== */
 .artifact--github {
   grid-area: github;
@@ -589,22 +716,25 @@ a:focus-visible, button:focus-visible {
   background-size: 9px 9px;
   padding: clamp(8px, 1.2vmin, 13px);
   gap: 8px;
+  justify-content: space-between;
 }
 
 .led-matrix {
-  flex: 1 1 0;
+  flex: none;
+  width: 100%;
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  grid-template-rows: repeat(5, 1fr);
-  gap: clamp(3px, 0.6vmin, 6px);
-  padding: clamp(6px, 1vmin, 9px);
+  grid-template-rows: repeat(5, auto);
+  gap: clamp(3px, 0.55vmin, 6px);
+  padding: clamp(6px, 0.9vmin, 9px);
   border: 3px solid #090d12;
   background: #0d1117;
   cursor: pointer;
 }
 
 .led-cell {
+  aspect-ratio: 1;
   border-radius: 3px;
   border: 1.5px solid #090d12;
   background: #161b22;
@@ -664,18 +794,26 @@ a:focus-visible, button:focus-visible {
   place-items: center;
   border: 3px solid #111111;
   overflow: hidden;
-  background-color: #155fd1;
-  background-image:
-    linear-gradient(90deg, transparent 48.5%, #ffffff 48.5% 51.5%, transparent 51.5%),
-    linear-gradient(0deg, transparent 48%, #ffffff 48% 52%, transparent 52%);
+  background-color: #0d6e3a;
   box-shadow: 3px 3px 0 #111111;
 }
 
+.court-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .racquet-balls {
-  width: 92%;
-  height: 92%;
-  max-width: 240px;
-  max-height: 190px;
+  position: relative;
+  z-index: 1;
+  width: 86%;
+  height: 86%;
+  max-width: 220px;
+  max-height: 175px;
   display: block;
 }
 .racquet-balls .rball {
@@ -725,27 +863,34 @@ a:focus-visible, button:focus-visible {
     font-size: clamp(9.5px, 2.3vw, 20px);
   }
 
-  .cabinet { padding: clamp(5px, 1.2vw, 10px); gap: clamp(5px, 1.2vw, 10px); box-shadow: 4px 4px 0 var(--green); }
+  .cabinet { container-type: normal; padding: clamp(5px, 1.2vw, 10px); gap: clamp(5px, 1.2vw, 10px); box-shadow: 4px 4px 0 var(--green); }
   .marquee { padding: clamp(4px, 1vw, 8px) clamp(8px, 2vw, 16px); box-shadow: 3px 3px 0 var(--green); }
   .marquee__game { font-size: clamp(14px, 4.4vw, 40px); }
   .marquee__led { font-size: clamp(10px, 2.4vw, 20px); }
   .crt-shell { flex: none; padding: clamp(4px, 1vw, 8px); gap: clamp(4px, 1vw, 8px); }
   .crt-stage { flex: none; width: 100%; container-type: normal; display: block; }
   .crt-link { width: 100%; height: auto; aspect-ratio: 16 / 10; }
-  .deck { padding: clamp(4px, 1vw, 8px) clamp(8px, 2vw, 16px); box-shadow: 3px 3px 0 var(--purple); }
+  .deck { flex: none; padding: clamp(4px, 1vw, 8px) clamp(8px, 2vw, 16px); box-shadow: 3px 3px 0 var(--purple); }
   .stick-btn { width: clamp(34px, 8.2vw, 68px); height: clamp(34px, 8.2vw, 68px); }
   .arc-btn { height: clamp(32px, 7.8vw, 64px); font-size: clamp(11px, 2.7vw, 22px); }
+  .arc-btn--play { padding: 0 clamp(14px, 3vw, 28px); font-size: clamp(11px, 2.7vw, 22px); }
   .coin-btn { display: none; }
+  .cabinet-lower { display: none; }
 
   .artifact { padding: clamp(6px, 1.5vw, 12px); gap: clamp(4px, 1vw, 8px); box-shadow: 4px 4px 0 #000000; }
   .nameplate { font-size: clamp(9.5px, 2.3vw, 20px); padding: clamp(2px, 0.5vw, 5px) clamp(6px, 1.5vw, 14px); }
+  .prism-lens { flex: 1 1 0; aspect-ratio: auto; }
   .beam-leds { display: none; }
   .calc-lcd-link { padding: clamp(3px, 0.8vw, 7px) clamp(6px, 1.5vw, 12px); }
   .calc-lcd-num { font-size: clamp(12px, 3vw, 28px); }
+  .calc-pad { grid-template-rows: repeat(3, minmax(0, 1fr)); }
   .ckey { font-size: clamp(8.5px, 2.1vw, 18px); }
+  .ckey--extra { display: none; }
+  .led-matrix { flex: 1 1 0; grid-template-rows: repeat(5, 1fr); }
+  .led-cell { aspect-ratio: auto; }
   .code-links { gap: clamp(4px, 1vw, 8px); }
   .octo-keycap { padding: clamp(4px, 1vw, 9px) clamp(4px, 1vw, 8px); font-size: clamp(9px, 2.2vw, 18px); gap: clamp(3px, 0.8vw, 6px); }
-  .racquet-balls { max-width: none; max-height: none; }
+  .racquet-balls { width: 92%; height: 92%; max-width: none; max-height: none; }
 }
 
 /* Fallback for shorter / squarer portrait viewports (e.g., 375x553 or 768x1024) so bottom panels never clip */
@@ -769,27 +914,37 @@ a:focus-visible, button:focus-visible {
       max(6px, env(safe-area-inset-bottom))
       max(8px, env(safe-area-inset-left));
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.85fr) minmax(0, 0.85fr);
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
   }
   .masthead { padding: 3px 10px; box-shadow: 3px 3px 0 #000000; }
   .masthead__title { font-size: clamp(15px, 4.2vh, 21px); padding: 2px 8px 1px; box-shadow: 2px 2px 0 #e62129; }
   .thought-cloud { display: none; }
   .litho-chip { height: 24px; padding: 0 7px; font-size: 9.5px; }
-  .cabinet { padding: 6px; gap: 5px; box-shadow: 4px 4px 0 var(--green); }
+  .cabinet { container-type: normal; padding: 6px; gap: 5px; box-shadow: 4px 4px 0 var(--green); }
   .marquee { padding: 3px 8px; box-shadow: 2px 2px 0 var(--green); }
   .marquee__game { font-size: clamp(12px, 3.6vh, 17px); }
   .marquee__led { padding: 2px 6px; font-size: 9px; }
-  .crt-shell { padding: 5px; gap: 4px; }
+  .crt-shell { flex: 1 1 0; padding: 5px; gap: 4px; }
+  .crt-stage { flex: 1 1 0; container-type: size; }
+  .crt-link { width: min(100cqw, calc(100cqh * 1.6)); height: min(100cqh, calc(100cqw / 1.6)); aspect-ratio: auto; }
   .pip { width: 13px; height: 8px; }
-  .deck { padding: 4px 8px; box-shadow: 2px 2px 0 var(--purple); }
+  .deck { flex: none; padding: 4px 8px; box-shadow: 2px 2px 0 var(--purple); }
   .stick-btn { width: 28px; height: 28px; }
   .arc-btn { height: 26px; min-width: 28px; padding: 0 8px; font-size: 10px; box-shadow: 2px 2px 0 var(--green); }
+  .arc-btn--play { padding: 0 12px; font-size: 10px; }
   .coin-btn { display: none; }
+  .cabinet-lower { display: none; }
   .artifact { padding: 5px; gap: 4px; box-shadow: 3px 3px 0 var(--purple); }
   .nameplate { font-size: 9px; padding: 2px 5px; box-shadow: 2px 2px 0 var(--green); }
+  .prism-lens { flex: 1 1 0; aspect-ratio: auto; }
   .beam-leds { display: none; }
   .calc-lcd-link { padding: 2px 5px; }
   .calc-lcd-num { font-size: 11px; }
+  .calc-pad { grid-template-rows: repeat(3, minmax(0, 1fr)); }
   .ckey { font-size: 8.5px; }
+  .ckey--extra { display: none; }
+  .led-matrix { flex: 1 1 0; grid-template-rows: repeat(5, 1fr); }
+  .led-cell { aspect-ratio: auto; }
   .code-links { gap: 4px; }
   .octo-keycap { padding: 4px 3px; font-size: 8.5px; gap: 2px; }
 }
