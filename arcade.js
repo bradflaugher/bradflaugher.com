@@ -31,6 +31,7 @@
   const nextBtn = document.getElementById('arcade-next');
   const stickBtn = document.getElementById('arcade-stick');
   const coinBtn = document.getElementById('arcade-coin');
+  const coinDoorBtn = document.getElementById('arcade-coin-door');
   const pipStrip = document.getElementById('pip-strip');
 
   if (crtImg && pipStrip) {
@@ -115,17 +116,18 @@
         showGame(idx + 1);
       });
     }
-    if (coinBtn && marqueeLed) {
-      coinBtn.addEventListener('click', () => {
-        credits = Math.min(99, credits + 1);
-        marqueeLed.textContent = `CR ${credits}`;
-        if (coinTimer) window.clearTimeout(coinTimer);
-        coinTimer = window.setTimeout(() => {
-          coinTimer = null;
-          marqueeLed.textContent = formatCounter(idx);
-        }, 1600);
-      });
+    function insertCoin() {
+      if (!marqueeLed) return;
+      credits = Math.min(99, credits + 1);
+      marqueeLed.textContent = `CR ${credits}`;
+      if (coinTimer) window.clearTimeout(coinTimer);
+      coinTimer = window.setTimeout(() => {
+        coinTimer = null;
+        marqueeLed.textContent = formatCounter(idx);
+      }, 1600);
     }
+    if (coinBtn) coinBtn.addEventListener('click', insertCoin);
+    if (coinDoorBtn) coinDoorBtn.addEventListener('click', insertCoin);
 
     if (cabinet) {
       cabinet.addEventListener('mouseenter', () => { hovered = true; });
@@ -224,12 +226,29 @@
     f: 'f GOLD',
     g: 'g BLUE',
     RPN: 'RPN MODE',
-    CLX: '0.00'
+    CLX: '0.00',
+    SIGMA: 'n = 1.00',
+    '/': 'DIV RPN',
+    '*': 'MUL RPN',
+    '-': 'SUB RPN',
+    '+': 'ADD RPN'
   };
+  let entry = '';
   document.querySelectorAll('[data-ckey]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (!lcd) return;
       const k = btn.getAttribute('data-ckey');
-      if (lcd && presets[k]) lcd.textContent = presets[k];
+      if (/^[0-9.]$/.test(k)) {
+        if (k === '.' && entry.includes('.')) return;
+        entry = (entry + k).slice(0, 10);
+        lcd.textContent = entry === '.' ? '0.' : entry;
+      } else if (k === 'CHS' && entry) {
+        entry = entry.startsWith('-') ? entry.slice(1) : `-${entry}`;
+        lcd.textContent = entry;
+      } else if (presets[k]) {
+        entry = '';
+        lcd.textContent = presets[k];
+      }
     });
   });
 

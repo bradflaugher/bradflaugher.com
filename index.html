@@ -115,6 +115,22 @@
 
         <button type="button" class="coin-btn" id="arcade-coin" title="Insert coin">25¢</button>
       </div>
+
+      <div class="cabinet-lower" aria-label="Arcade cabinet coin door">
+        <div class="speaker-grille" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <button type="button" class="coin-door" id="arcade-coin-door" title="Insert coin">
+          <span class="coin-door__slots" aria-hidden="true">
+            <span class="coin-slot">25¢</span>
+            <span class="coin-slot">25¢</span>
+          </span>
+          <span class="coin-door__label">INSERT COIN</span>
+        </button>
+        <div class="speaker-grille" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== PANEL 1: DIVID3 (BLACK & WHITE) ==================== -->
@@ -129,9 +145,7 @@
         </picture>
       </a>
       <div class="beam-leds" aria-hidden="true">
-        <span class="beam-led beam-led--a">MAPS</span>
-        <span class="beam-led beam-led--b">AI</span>
-        <span class="beam-led beam-led--c">SHOP</span>
+        <span class="beam-led beam-led--tagline">PERSONALIZED SEARCH ENGINE</span>
       </div>
     </section>
 
@@ -152,6 +166,22 @@
         <button type="button" class="ckey" data-ckey="CHS">CHS</button>
         <button type="button" class="ckey" data-ckey="ENTER">ENT</button>
         <button type="button" class="ckey" data-ckey="CLX">CLx</button>
+        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="7">7</button>
+        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="8">8</button>
+        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="9">9</button>
+        <button type="button" class="ckey ckey--extra ckey--op" data-ckey="/">÷</button>
+        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="4">4</button>
+        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="5">5</button>
+        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="6">6</button>
+        <button type="button" class="ckey ckey--extra ckey--op" data-ckey="*">×</button>
+        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="1">1</button>
+        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="2">2</button>
+        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="3">3</button>
+        <button type="button" class="ckey ckey--extra ckey--op" data-ckey="-">−</button>
+        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="0">0</button>
+        <button type="button" class="ckey ckey--extra ckey--num" data-ckey=".">.</button>
+        <button type="button" class="ckey ckey--extra ckey--op" data-ckey="SIGMA">Σ+</button>
+        <button type="button" class="ckey ckey--extra ckey--op" data-ckey="+">+</button>
         <button type="button" class="ckey ckey--f" data-ckey="f">f</button>
         <button type="button" class="ckey ckey--g" data-ckey="g">g</button>
         <button type="button" class="ckey" data-ckey="RPN">RPN</button>
@@ -188,6 +218,28 @@
         <a class="nameplate nameplate--club" href="https://clublocker.com/users/387908" rel="me noopener">CLUBLOCKER ↗</a>
       </div>
       <a class="court-link" href="https://clublocker.com/users/387908" rel="me noopener" aria-label="Brad Flaugher on ClubLocker">
+        <svg class="court-bg" viewBox="0 0 200 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <!-- Hard-court blue surface framed by tournament-green apron -->
+          <rect x="20" y="16" width="160" height="318" fill="#155fd1" stroke="#111111" stroke-width="4"/>
+          <!-- Doubles sidelines & baselines -->
+          <rect x="22" y="18" width="156" height="314" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+          <!-- Singles sidelines -->
+          <line x1="41.5" y1="18" x2="41.5" y2="332" stroke="#ffffff" stroke-width="3"/>
+          <line x1="158.5" y1="18" x2="158.5" y2="332" stroke="#ffffff" stroke-width="3"/>
+          <!-- Service lines -->
+          <line x1="41.5" y1="91" x2="158.5" y2="91" stroke="#ffffff" stroke-width="3"/>
+          <line x1="41.5" y1="259" x2="158.5" y2="259" stroke="#ffffff" stroke-width="3"/>
+          <!-- Center service line -->
+          <line x1="100" y1="91" x2="100" y2="259" stroke="#ffffff" stroke-width="3"/>
+          <!-- Baseline center marks -->
+          <line x1="100" y1="18" x2="100" y2="28" stroke="#ffffff" stroke-width="3"/>
+          <line x1="100" y1="322" x2="100" y2="332" stroke="#ffffff" stroke-width="3"/>
+          <!-- Net posts & center net tape -->
+          <line x1="10" y1="175" x2="190" y2="175" stroke="#111111" stroke-width="7.5" stroke-linecap="round"/>
+          <line x1="10" y1="175" x2="190" y2="175" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="10" cy="175" r="3.5" fill="#111111"/>
+          <circle cx="190" cy="175" r="3.5" fill="#111111"/>
+        </svg>
         <svg class="racquet-balls" viewBox="0 0 260 185" role="img" aria-label="Pop-art lawn tennis, handmade court tennis, pickleball, padel, double-yellow-dot squash, blue doubles squash, and smooth white hard rackets balls">
           <defs>
             <pattern id="ball-dots" width="6" height="6" patternUnits="userSpaceOnUse">
