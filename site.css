@@ -339,6 +339,9 @@ a:focus-visible, button:focus-visible {
   background: #000000;
   display: block;
 }
+.crt-media--pixel {
+  image-rendering: pixelated;
+}
 
 .crt-link::after {
   content: "";
