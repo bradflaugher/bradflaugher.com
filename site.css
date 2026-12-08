@@ -201,13 +201,6 @@ a:focus-visible, button:focus-visible {
 .litho-chip:hover { background: #2db7f5; color: #111111; transform: translate(-1px, -1px); }
 .litho-chip:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111111; }
 
-.litho-chip--play {
-  background: #e62129;
-  color: #ffffff;
-  box-shadow: 3px 3px 0 #111111;
-}
-.litho-chip--play:hover { background: #ff3b43; color: #ffffff; }
-
 /* ---------- Shared Framed Panel ---------- */
 .artifact {
   position: relative;
@@ -720,7 +713,6 @@ a:focus-visible, button:focus-visible {
     box-shadow: 3px 3px 0 #e62129;
   }
   .thought-cloud { display: none; }
-  .litho-chip--play { display: none; }
   .litho-chip { padding: 0 7px; height: 26px; font-size: 9.5px; }
 
   .cabinet { padding: 5px; gap: 5px; box-shadow: 4px 4px 0 var(--green); }
