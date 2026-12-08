@@ -30,7 +30,6 @@
   const prevBtn = document.getElementById('arcade-prev');
   const nextBtn = document.getElementById('arcade-next');
   const stickBtn = document.getElementById('arcade-stick');
-  const coinBtn = document.getElementById('arcade-coin');
   const coinDoorBtn = document.getElementById('arcade-coin-door');
   const pipStrip = document.getElementById('pip-strip');
 
@@ -126,7 +125,6 @@
         marqueeLed.textContent = formatCounter(idx);
       }, 1600);
     }
-    if (coinBtn) coinBtn.addEventListener('click', insertCoin);
     if (coinDoorBtn) coinDoorBtn.addEventListener('click', insertCoin);
 
     if (cabinet) {
@@ -213,44 +211,391 @@
     }
   }
 
-  // --- 2. Tactile bf-12c Pocket Calculator Keys ---
+  // --- 2. Functional bf-12c RPN Financial Calculator ---
   const lcd = document.getElementById('bf12c-lcd');
-  const presets = {
-    n: '360.00 n',
-    i: '6.50 i',
-    PV: '250,000',
-    PMT: '-1,580.17',
-    FV: '0.00 FV',
-    CHS: '+1,580.17',
-    ENTER: '34 DIGITS',
-    f: 'f GOLD',
-    g: 'g BLUE',
-    RPN: 'RPN MODE',
-    CLX: '0.00',
-    SIGMA: 'n = 1.00',
-    '/': 'DIV RPN',
-    '*': 'MUL RPN',
-    '-': 'SUB RPN',
-    '+': 'ADD RPN'
-  };
-  let entry = '';
-  document.querySelectorAll('[data-ckey]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (!lcd) return;
-      const k = btn.getAttribute('data-ckey');
-      if (/^[0-9.]$/.test(k)) {
-        if (k === '.' && entry.includes('.')) return;
-        entry = (entry + k).slice(0, 10);
-        lcd.textContent = entry === '.' ? '0.' : entry;
-      } else if (k === 'CHS' && entry) {
-        entry = entry.startsWith('-') ? entry.slice(1) : `-${entry}`;
-        lcd.textContent = entry;
-      } else if (presets[k]) {
-        entry = '';
-        lcd.textContent = presets[k];
+  const flagEl = document.getElementById('bf12c-flag');
+  if (lcd) {
+    const stack = [-1580.17, 0, 0, 0];
+    const tvm = { n: 360, i: 6.5 / 12, PV: 250000, PMT: -1580.17, FV: 0 };
+    const regs = new Array(10).fill(0);
+    let statN = 0;
+    let statSum = 0;
+    let lastX = 0;
+    let fix = 2;
+    let shift = ''; // '' | 'f' | 'g'
+    let pendingReg = ''; // '' | 'STO' | 'RCL'
+    let entry = '';
+    let lift = true;
+    let tvmDirty = false; // true after entering/computing a value -> next TVM key stores; false -> solves
+
+    function fmt(val) {
+      if (!Number.isFinite(val)) return 'Error';
+      const v = Object.is(val, -0) || Math.abs(val) < 1e-12 ? 0 : val;
+      if (v !== 0 && (Math.abs(v) >= 1e9 || Math.abs(v) < 1e-6)) {
+        return v.toExponential(Math.min(fix, 5));
       }
+      return v.toLocaleString('en-US', { minimumFractionDigits: fix, maximumFractionDigits: fix });
+    }
+
+    function render(text) {
+      lcd.textContent = text !== undefined ? text : (entry !== '' ? entry : fmt(stack[0]));
+      if (flagEl) {
+        const label = pendingReg || shift;
+        flagEl.textContent = label;
+        flagEl.classList.toggle('is-g', shift === 'g' && !pendingReg);
+        flagEl.classList.toggle('is-reg', Boolean(pendingReg));
+      }
+    }
+
+    function push(v) {
+      stack[3] = stack[2];
+      stack[2] = stack[1];
+      stack[1] = stack[0];
+      stack[0] = v;
+    }
+
+    function commitEntry() {
+      if (entry === '') return;
+      const parsed = parseFloat(entry);
+      stack[0] = Number.isFinite(parsed) ? parsed : 0;
+      entry = '';
+    }
+
+    function setResult(v, saveLast = true) {
+      if (saveLast) lastX = stack[0];
+      stack[0] = v;
+      entry = '';
+      lift = true;
+      tvmDirty = true;
+    }
+
+    function binaryOp(fn) {
+      commitEntry();
+      lastX = stack[0];
+      const y = stack[1];
+      const x = stack[0];
+      stack[0] = fn(y, x);
+      stack[1] = stack[2];
+      stack[2] = stack[3];
+      lift = true;
+      tvmDirty = true;
+    }
+
+    function tvmResidual(r, n, pv, pmt, fv) {
+      if (Math.abs(r) < 1e-12) return pv + pmt * n + fv;
+      const f = Math.pow(1 + r, -n);
+      return pv + pmt * ((1 - f) / r) + fv * f;
+    }
+
+    function solveTvm(target) {
+      const { n, i, PV, PMT, FV } = tvm;
+      const r = i / 100;
+      if (target === 'PMT') {
+        if (n === 0) return NaN;
+        if (Math.abs(r) < 1e-12) return -(PV + FV) / n;
+        const f = Math.pow(1 + r, -n);
+        return -(PV + FV * f) * r / (1 - f);
+      }
+      if (target === 'PV') {
+        if (Math.abs(r) < 1e-12) return -(PMT * n + FV);
+        const f = Math.pow(1 + r, -n);
+        return -(PMT * ((1 - f) / r) + FV * f);
+      }
+      if (target === 'FV') {
+        if (Math.abs(r) < 1e-12) return -(PV + PMT * n);
+        const g = Math.pow(1 + r, n);
+        return -(PV * g + PMT * ((g - 1) / r));
+      }
+      if (target === 'n') {
+        if (Math.abs(r) < 1e-12) return PMT === 0 ? NaN : -(PV + FV) / PMT;
+        const num = PMT - FV * r;
+        const den = PMT + PV * r;
+        if (den === 0 || num / den <= 0) return NaN;
+        return Math.log(num / den) / Math.log(1 + r);
+      }
+      if (target === 'i') {
+        if (n === 0) return NaN;
+        let rate = 0.005;
+        for (let iter = 0; iter < 60; iter += 1) {
+          const f0 = tvmResidual(rate, n, PV, PMT, FV);
+          if (Math.abs(f0) < 1e-9) return rate * 100;
+          const h = 1e-6;
+          const df = (tvmResidual(rate + h, n, PV, PMT, FV) - f0) / h;
+          if (!Number.isFinite(df) || Math.abs(df) < 1e-12) break;
+          rate -= f0 / df;
+          if (rate <= -0.99) rate = -0.5;
+        }
+        return rate * 100;
+      }
+      return NaN;
+    }
+
+    function factorial(n) {
+      if (n < 0 || !Number.isInteger(n) || n > 170) return NaN;
+      let acc = 1;
+      for (let k = 2; k <= n; k += 1) acc *= k;
+      return acc;
+    }
+
+    function pressKey(k) {
+      if (pendingReg) {
+        if (/^[0-9]$/.test(k)) {
+          const idx = Number(k);
+          commitEntry();
+          if (pendingReg === 'STO') {
+            regs[idx] = stack[0];
+            lift = true;
+          } else {
+            if (lift) push(regs[idx]);
+            else stack[0] = regs[idx];
+            lift = true;
+            tvmDirty = true;
+          }
+        }
+        pendingReg = '';
+        shift = '';
+        render();
+        return;
+      }
+
+      if (k === 'f') {
+        shift = shift === 'f' ? '' : 'f';
+        render();
+        return;
+      }
+      if (k === 'g') {
+        shift = shift === 'g' ? '' : 'g';
+        render();
+        return;
+      }
+
+      const activeShift = shift;
+      shift = '';
+
+      if (activeShift === 'f') {
+        if (/^[0-9]$/.test(k)) {
+          commitEntry();
+          fix = Number(k);
+          render();
+          return;
+        }
+        if (k === 'CLX') {
+          stack.fill(0);
+          tvm.n = tvm.i = tvm.PV = tvm.PMT = tvm.FV = 0;
+          regs.fill(0);
+          statN = 0;
+          statSum = 0;
+          lastX = 0;
+          entry = '';
+          lift = false;
+          tvmDirty = false;
+          render();
+          return;
+        }
+        if (k === 'SWAP') {
+          tvm.n = tvm.i = tvm.PV = tvm.PMT = tvm.FV = 0;
+          tvmDirty = false;
+          render();
+          return;
+        }
+        render();
+        return;
+      }
+
+      if (activeShift === 'g') {
+        if (k === '-' && entry !== '') {
+          entry = entry.slice(0, -1);
+          render(entry === '' ? fmt(0) : entry);
+          return;
+        }
+        commitEntry();
+        if (k === 'n') {
+          stack[0] *= 12;
+          tvm.n = stack[0];
+          lift = true;
+          tvmDirty = false;
+        } else if (k === 'i') {
+          stack[0] /= 12;
+          tvm.i = stack[0];
+          lift = true;
+          tvmDirty = false;
+        } else if (k === 'YX') setResult(stack[0] < 0 ? NaN : Math.sqrt(stack[0]));
+        else if (k === 'RECIP') setResult(Math.exp(stack[0]));
+        else if (k === 'PCT_T') setResult(stack[0] <= 0 ? NaN : Math.log(stack[0]));
+        else if (k === 'DELTA_PCT') setResult(stack[0] - Math.trunc(stack[0]));
+        else if (k === 'PCT') setResult(Math.trunc(stack[0]));
+        else if (k === '*') setResult(stack[0] * stack[0]);
+        else if (k === '3') setResult(factorial(stack[0]));
+        else if (k === 'ENTER') {
+          if (lift) push(lastX);
+          else stack[0] = lastX;
+          lift = true;
+          tvmDirty = true;
+        } else if (k === '0') {
+          const mean = statN > 0 ? statSum / statN : NaN;
+          if (lift) push(mean);
+          else stack[0] = mean;
+          lift = true;
+          tvmDirty = true;
+        }
+        render();
+        return;
+      }
+
+      // Digits, decimal, EEX
+      if (/^[0-9]$/.test(k)) {
+        if (entry === '') {
+          if (lift) push(0);
+          entry = k;
+        } else if (entry.length < 12) {
+          entry = entry === '0' ? k : entry + k;
+        }
+        lift = true;
+        tvmDirty = true;
+        render();
+        return;
+      }
+      if (k === '.') {
+        if (entry === '') {
+          if (lift) push(0);
+          entry = '0.';
+        } else if (!entry.includes('.') && !entry.includes('e')) {
+          entry += '.';
+        }
+        lift = true;
+        tvmDirty = true;
+        render();
+        return;
+      }
+      if (k === 'EEX') {
+        if (entry === '') {
+          if (lift) push(0);
+          entry = '1e';
+        } else if (!entry.includes('e')) {
+          entry += 'e';
+        }
+        lift = true;
+        tvmDirty = true;
+        render();
+        return;
+      }
+
+      if (k === 'CHS') {
+        if (entry !== '') {
+          if (entry.includes('e')) {
+            const [m, e] = entry.split('e');
+            entry = `${m}e${e.startsWith('-') ? e.slice(1) : `-${e}`}`;
+          } else {
+            entry = entry.startsWith('-') ? entry.slice(1) : `-${entry}`;
+          }
+          render();
+          return;
+        }
+        stack[0] = -stack[0];
+        tvmDirty = true;
+        render();
+        return;
+      }
+
+      if (k === 'ENTER') {
+        commitEntry();
+        push(stack[0]);
+        lift = false;
+        tvmDirty = true;
+        render();
+        return;
+      }
+
+      if (k === 'CLX') {
+        entry = '';
+        stack[0] = 0;
+        lift = false;
+        tvmDirty = false;
+        render();
+        return;
+      }
+
+      if (k === 'STO' || k === 'RCL') {
+        pendingReg = k;
+        render();
+        return;
+      }
+
+      if (k === 'RDN') {
+        commitEntry();
+        const x = stack[0];
+        stack[0] = stack[1];
+        stack[1] = stack[2];
+        stack[2] = stack[3];
+        stack[3] = x;
+        lift = true;
+        tvmDirty = true;
+        render();
+        return;
+      }
+
+      if (k === 'SWAP') {
+        commitEntry();
+        const tmp = stack[0];
+        stack[0] = stack[1];
+        stack[1] = tmp;
+        lift = true;
+        tvmDirty = true;
+        render();
+        return;
+      }
+
+      if (k === '+') { binaryOp((y, x) => y + x); render(); return; }
+      if (k === '-') { binaryOp((y, x) => y - x); render(); return; }
+      if (k === '*') { binaryOp((y, x) => y * x); render(); return; }
+      if (k === '/') { binaryOp((y, x) => (x === 0 ? NaN : y / x)); render(); return; }
+      if (k === 'YX') { binaryOp((y, x) => Math.pow(y, x)); render(); return; }
+      if (k === 'RECIP') { commitEntry(); setResult(stack[0] === 0 ? NaN : 1 / stack[0]); render(); return; }
+      if (k === 'PCT') { commitEntry(); setResult((stack[1] * stack[0]) / 100); render(); return; }
+      if (k === 'DELTA_PCT') { commitEntry(); setResult(stack[1] === 0 ? NaN : ((stack[0] - stack[1]) / stack[1]) * 100); render(); return; }
+      if (k === 'PCT_T') { commitEntry(); setResult(stack[1] === 0 ? NaN : (stack[0] / stack[1]) * 100); render(); return; }
+
+      if (k === 'SIGMA') {
+        commitEntry();
+        lastX = stack[0];
+        statN += 1;
+        statSum += stack[0];
+        stack[0] = statN;
+        lift = false;
+        tvmDirty = true;
+        render();
+        return;
+      }
+
+      if (k === 'n' || k === 'i' || k === 'PV' || k === 'PMT' || k === 'FV') {
+        if (entry !== '' || tvmDirty) {
+          commitEntry();
+          tvm[k] = stack[0];
+          tvmDirty = false;
+          lift = true;
+        } else {
+          const solved = solveTvm(k);
+          tvm[k] = solved;
+          stack[0] = solved;
+          lift = true;
+          tvmDirty = false;
+        }
+        render();
+        return;
+      }
+
+      if (k === 'RS' || k === 'SST') {
+        render();
+      }
+    }
+
+    document.querySelectorAll('[data-ckey]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.getAttribute('data-ckey');
+        if (k) pressKey(k);
+      });
     });
-  });
+  }
 
   // --- 3. GitHub Contribution Matrix Pulse ---
   const ledMatrix = document.getElementById('gh-matrix');

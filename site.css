@@ -390,8 +390,8 @@ a:focus-visible, button:focus-visible {
   min-height: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: clamp(8px, 1.2vw, 16px);
+  justify-content: center;
+  gap: clamp(16px, 2.8vw, 36px);
   padding: clamp(8px, 1.4vh, 18px) clamp(12px, 1.8vw, 24px);
   border: 3px solid var(--white);
   background-color: var(--bg);
@@ -459,20 +459,6 @@ a:focus-visible, button:focus-visible {
   box-shadow: 4px 4px 0 var(--purple);
 }
 .arc-btn--play:hover { background: var(--yellow); color: var(--ink); }
-
-.coin-btn {
-  flex: none;
-  height: clamp(36px, 4.8vh, 46px);
-  padding: 0 12px;
-  border: 2.5px solid var(--white);
-  background: var(--bg);
-  color: var(--yellow);
-  font: 700 clamp(11px, 1.1vw, 13px)/1 var(--pixel);
-  box-shadow: 3px 3px 0 var(--purple);
-  cursor: pointer;
-}
-.coin-btn:hover { background: var(--purple); color: var(--white); }
-.coin-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--purple); }
 
 /* Lower Cabinet Front (Coin Door + Speaker Grilles — revealed on taller desktop windows) */
 .cabinet-lower {
@@ -649,44 +635,74 @@ a:focus-visible, button:focus-visible {
 .calc-lcd-link {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding: clamp(5px, 0.9vh, 9px) 10px;
+  justify-content: space-between;
+  gap: 6px;
+  padding: clamp(5px, 0.85vh, 8px) 9px;
   border: 3px solid #111111;
   background: #0c2115;
 }
 
+.calc-lcd-flag {
+  flex: none;
+  min-width: 18px;
+  font: 700 9.5px/1 var(--pixel);
+  letter-spacing: 0.04em;
+  color: #f08a18;
+}
+.calc-lcd-flag.is-g { color: #35b8e8; }
+.calc-lcd-flag.is-reg { color: #d8ae48; }
+
 .calc-lcd-num {
-  font: 700 clamp(15px, 2vw, 22px)/1 var(--pixel);
+  font: 700 clamp(14px, 1.8vw, 20px)/1 var(--pixel);
   color: #3dff8b;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   overflow: hidden;
   white-space: nowrap;
+  text-align: right;
 }
 
 .calc-pad {
   flex: 1 1 0;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(7, minmax(0, 1fr));
-  gap: clamp(4px, 0.65vmin, 6px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr)) 4px repeat(4, minmax(0, 1fr));
+  gap: clamp(2.5px, 0.45vmin, 4px);
+}
+
+.calc-divider {
+  grid-column: 1 / -1;
+  align-self: center;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d8ae48 18%, #d8ae48 82%, transparent);
 }
 
 .ckey {
-  border: 2.5px solid #111111;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid #111111;
   background: #36312d;
   color: #f7f1e1;
-  font: 700 clamp(10px, 1.05vw, 12px)/1 var(--pixel);
+  font: 700 clamp(8px, 0.78vw, 10.5px)/1 var(--pixel);
   cursor: pointer;
-  box-shadow: 2px 2px 0 #111111;
+  box-shadow: 1.5px 1.5px 0 #111111;
   transition: transform 0.08s ease;
+  overflow: hidden;
+  white-space: nowrap;
 }
 .ckey:hover { background: #4a433d; }
-.ckey:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #111111; }
+.ckey:active { transform: translate(1.5px, 1.5px); box-shadow: 0 0 0 #111111; }
 .ckey--num { background: #26221f; color: #ffffff; }
 .ckey--num:hover { background: #3b3530; }
 .ckey--op { background: #2e2925; color: #f3d27a; }
 .ckey--op:hover { background: #433c36; }
+.ckey--enter {
+  grid-row: span 2;
+  background: #2d2824;
+  color: #f3d27a;
+}
+.ckey--enter:hover { background: #413a34; }
 .ckey--f { background: #f08a18; color: #111111; }
 .ckey--f:hover { background: #ff9d2e; }
 .ckey--g { background: #35b8e8; color: #111111; }
@@ -699,12 +715,21 @@ a:focus-visible, button:focus-visible {
   text-decoration: none;
 }
 
-@container calc (max-height: 299px) {
+@container calc (max-height: 319px) {
   .calc-pad {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: clamp(3px, 0.6vmin, 5px);
   }
-  .ckey--extra {
+  .ckey--extra,
+  .calc-divider {
     display: none;
+  }
+  .ckey--enter {
+    grid-row: auto;
+  }
+  .ckey--go {
+    order: 12;
   }
 }
 
@@ -883,9 +908,11 @@ a:focus-visible, button:focus-visible {
   .beam-leds { display: none; }
   .calc-lcd-link { padding: clamp(3px, 0.8vw, 7px) clamp(6px, 1.5vw, 12px); }
   .calc-lcd-num { font-size: clamp(12px, 3vw, 28px); }
-  .calc-pad { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .calc-pad { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
   .ckey { font-size: clamp(8.5px, 2.1vw, 18px); }
-  .ckey--extra { display: none; }
+  .ckey--extra, .calc-divider { display: none; }
+  .ckey--enter { grid-row: auto; }
+  .ckey--go { order: 12; }
   .led-matrix { flex: 1 1 0; grid-template-rows: repeat(5, 1fr); }
   .led-cell { aspect-ratio: auto; }
   .code-links { gap: clamp(4px, 1vw, 8px); }
@@ -940,9 +967,11 @@ a:focus-visible, button:focus-visible {
   .beam-leds { display: none; }
   .calc-lcd-link { padding: 2px 5px; }
   .calc-lcd-num { font-size: 11px; }
-  .calc-pad { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .calc-pad { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
   .ckey { font-size: 8.5px; }
-  .ckey--extra { display: none; }
+  .ckey--extra, .calc-divider { display: none; }
+  .ckey--enter { grid-row: auto; }
+  .ckey--go { order: 12; }
   .led-matrix { flex: 1 1 0; grid-template-rows: repeat(5, 1fr); }
   .led-cell { aspect-ratio: auto; }
   .code-links { gap: 4px; }
