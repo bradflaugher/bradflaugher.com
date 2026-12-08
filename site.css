@@ -360,13 +360,13 @@ a:focus-visible, button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(5px, 0.9vw, 9px);
+  gap: clamp(4px, 0.7vw, 8px);
   padding: 2px 4px;
 }
 
 .pip {
-  width: clamp(16px, 2.2vw, 24px);
-  height: clamp(10px, 1.3vh, 13px);
+  width: clamp(13px, 1.8vw, 22px);
+  height: clamp(9px, 1.2vh, 13px);
   border: 2px solid var(--white);
   background: var(--bg);
   cursor: pointer;
