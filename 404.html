@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>404 — Issue Not Found | Brad Flaugher</title>
+  <title>404 — Brad Flaugher</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#ffd400">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#1c0836">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="This page does not exist.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -14,30 +14,17 @@
   <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
   <link rel="stylesheet" href="/site.css">
 </head>
-<body>
-  <div class="comic-page" style="max-width: 720px; margin-block: auto;">
-    <main class="panel panel--divid3" style="text-align: center; align-items: center;">
-      <div class="panel__head" style="justify-content: center; width: 100%;">
-        <span class="caption-box caption-box--pink">WHOOPS! MISSING PANEL!</span>
-        <span class="sfx-burst" aria-hidden="true">404!</span>
-      </div>
-      <h1 class="masthead__title" style="font-size: clamp(48px, 12vw, 96px); margin: 8px 0;">404</h1>
-      <p class="panel__copy" style="max-width: 46ch;">
-        This comic panel doesn't exist in the archive. Head back to Issue #01 for the arcade, projects, and links!
-      </p>
-      <div class="btn-row" style="justify-content: center;">
-        <a class="comic-btn comic-btn--crimson" href="/">◀ BACK TO ISSUE #01</a>
-      </div>
-    </main>
-
-    <footer class="colophon">
-      <span>BRADFLAUGHER.COM / 404</span>
-      <nav aria-label="Site">
-        <a href="/">HOME</a>
-        <span aria-hidden="true"> · </span>
-        <a href="https://github.com/bradflaugher/bradflaugher.com" rel="noopener">VIEW SOURCE</a>
-      </nav>
-    </footer>
-  </div>
+<body style="display:grid;place-items:center;padding:24px;">
+  <main class="cabinet" style="max-width:460px;width:100%;text-align:center;padding:24px;gap:16px;">
+    <div class="marquee" style="justify-content:center;">
+      <span class="marquee__game">GAME OVER · 404</span>
+    </div>
+    <p style="font-size:14px;line-height:1.5;color:#fff7dc;">
+      No cartridge found at this address. Pop back to the arcade!
+    </p>
+    <div style="display:flex;justify-content:center;">
+      <a class="arc-btn arc-btn--play" href="/">◀ BACK TO ARCADE</a>
+    </div>
+  </main>
 </body>
 </html>
