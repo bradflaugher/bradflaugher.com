@@ -59,12 +59,12 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- High-Contrast Black + Purple Ben-Day Halftone Backdrop ---------- */
+/* ---------- Neutral Gallery Wall Backdrop (lets each section's palette shine) ---------- */
 body {
-  background-color: var(--bg);
+  background-color: #0e0e12;
   background-image:
-    radial-gradient(circle, rgba(128, 0, 255, 0.34) 1.55px, transparent 1.65px);
-  background-size: 11px 11px;
+    radial-gradient(circle, rgba(255, 255, 255, 0.08) 1.35px, transparent 1.45px);
+  background-size: 12px 12px;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -95,7 +95,7 @@ a:focus-visible, button:focus-visible {
     "calc arcade tennis";
 }
 
-/* ---------- High-Contrast Lichtenstein Masthead ---------- */
+/* ---------- Roy Lichtenstein "Drowning Girl" Masthead ---------- */
 .masthead {
   grid-area: head;
   position: relative;
@@ -104,11 +104,11 @@ a:focus-visible, button:focus-visible {
   justify-content: space-between;
   gap: 10px;
   padding: clamp(6px, 1vh, 11px) clamp(12px, 1.8vw, 22px);
-  border: 3px solid var(--border-hc);
-  background-color: var(--bg);
-  background-image: radial-gradient(circle, rgba(0, 255, 65, 0.16) 1.4px, transparent 1.5px);
+  border: 3.5px solid #111111;
+  background-color: #ffd600;
+  background-image: radial-gradient(circle, rgba(230, 33, 41, 0.16) 1.5px, transparent 1.6px);
   background-size: 9px 9px;
-  box-shadow: 5px 5px 0 var(--purple);
+  box-shadow: 5px 5px 0 #000000;
   overflow: hidden;
 }
 
@@ -134,15 +134,15 @@ a:focus-visible, button:focus-visible {
   font: 900 clamp(20px, 3.2vw, 38px)/1 var(--display);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--purple);
-  background: var(--white);
-  border: 3px solid var(--ink);
+  color: #111111;
+  background: #ffffff;
+  border: 3px solid #111111;
   padding: 3px 12px 2px;
-  box-shadow: 4px 4px 0 var(--green);
+  box-shadow: 4px 4px 0 #e62129;
   white-space: nowrap;
 }
 
-/* High-Contrast Drowning Girl Thought Cloud */
+/* Authentic Lichtenstein White Thought Cloud */
 .thought-cloud {
   position: relative;
   z-index: 1;
@@ -150,26 +150,25 @@ a:focus-visible, button:focus-visible {
   align-items: center;
   padding: 5px 13px;
   border-radius: 999px;
-  border: 2.5px solid var(--white);
-  background: var(--bg);
-  color: var(--green);
+  border: 3px solid #111111;
+  background: #ffffff;
+  color: #111111;
   font: 700 clamp(10px, 1.05vw, 12px)/1.15 var(--pixel);
   font-style: italic;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  box-shadow: 3px 3px 0 var(--purple);
+  box-shadow: 3px 3px 0 #111111;
   cursor: pointer;
   white-space: nowrap;
   transition: transform 0.1s ease, background 0.1s ease;
 }
 .thought-cloud:hover {
-  background: var(--purple);
-  color: var(--white);
+  background: #fff4b8;
   transform: translate(-1px, -1px);
 }
 .thought-cloud:active {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--purple);
+  box-shadow: 1px 1px 0 #111111;
 }
 
 .masthead__tools {
@@ -188,43 +187,43 @@ a:focus-visible, button:focus-visible {
   gap: 5px;
   height: clamp(28px, 3.6vh, 34px);
   padding: 0 11px;
-  border: 2.5px solid var(--white);
-  background: var(--purple);
-  color: var(--white);
+  border: 3px solid #111111;
+  background: #ffffff;
+  color: #111111;
   font: 700 11px/1 var(--pixel);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: 3px 3px 0 var(--green);
+  box-shadow: 3px 3px 0 #111111;
   cursor: pointer;
   white-space: nowrap;
   transition: transform 0.1s ease, background 0.1s ease;
 }
-.litho-chip:hover { background: var(--purple-hi); color: var(--ink); transform: translate(-1px, -1px); }
-.litho-chip:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--green); }
+.litho-chip:hover { background: #2db7f5; color: #111111; transform: translate(-1px, -1px); }
+.litho-chip:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111111; }
 
 .litho-chip--play {
-  background: var(--green);
-  color: var(--ink);
-  box-shadow: 3px 3px 0 var(--purple);
+  background: #e62129;
+  color: #ffffff;
+  box-shadow: 3px 3px 0 #111111;
 }
-.litho-chip--play:hover { background: var(--yellow); color: var(--ink); }
+.litho-chip--play:hover { background: #ff3b43; color: #ffffff; }
 
-/* ---------- Shared High-Contrast Panel ---------- */
+/* ---------- Shared Framed Panel ---------- */
 .artifact {
   position: relative;
   min-width: 0;
   min-height: 0;
-  border: 3px solid var(--border-hc);
+  border: 3px solid #ffffff;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 5px 5px 0 var(--purple);
+  box-shadow: 5px 5px 0 #000000;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .artifact:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 var(--green);
+  box-shadow: 7px 7px 0 #000000;
 }
 
 .nameplate {
@@ -232,18 +231,19 @@ a:focus-visible, button:focus-visible {
   align-items: center;
   gap: 5px;
   padding: 3px 9px;
-  border: 2.5px solid var(--white);
-  background: var(--purple);
-  color: var(--white);
+  border: 2.5px solid #111111;
+  background: #ffffff;
+  color: #111111;
   font: 900 clamp(11px, 1.2vw, 14px)/1 var(--display);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: 3px 3px 0 var(--green);
+  box-shadow: 2px 2px 0 #111111;
   white-space: nowrap;
 }
-.nameplate--green { background: var(--green); color: var(--ink); box-shadow: 3px 3px 0 var(--purple); }
+.nameplate--bw { background: #ffffff; color: #000000; border-color: #ffffff; box-shadow: 2px 2px 0 #555555; }
 .nameplate--calc { background: #111111; color: #f3d27a; border-color: #111111; box-shadow: 2px 2px 0 #111111; }
 .nameplate--gh { background: #26a641; color: #ffffff; border-color: #090d12; box-shadow: 2px 2px 0 #090d12; }
+.nameplate--club { background: #ffd600; color: #111111; border-color: #111111; box-shadow: 2px 2px 0 #111111; }
 
 /* ==================== CENTERPIECE: HIGH-CONTRAST ARCADE CABINET ==================== */
 .cabinet {
@@ -474,11 +474,11 @@ a:focus-visible, button:focus-visible {
 .coin-btn:hover { background: var(--purple); color: var(--white); }
 .coin-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--purple); }
 
-/* ==================== PANEL 1: DIVID3 (HIGH-CONTRAST BLACK + PURPLE) ==================== */
+/* ==================== PANEL 1: DIVID3 (STARK BLACK & WHITE) ==================== */
 .artifact--divid3 {
   grid-area: divid3;
-  background-color: var(--bg);
-  background-image: radial-gradient(circle, rgba(128, 0, 255, 0.34) 1.7px, transparent 1.8px);
+  background-color: #000000;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.18) 1.4px, transparent 1.5px);
   background-size: 9px 9px;
   padding: clamp(8px, 1.2vmin, 13px);
   gap: 7px;
@@ -497,10 +497,9 @@ a:focus-visible, button:focus-visible {
   flex: 1 1 0;
   min-height: 0;
   display: block;
-  border: 2.5px solid var(--white);
+  border: 2.5px solid #ffffff;
   overflow: hidden;
-  background: var(--bg);
-  box-shadow: 3px 3px 0 var(--green);
+  background: #000000;
 }
 .prism-lens img {
   width: 100%;
@@ -519,13 +518,14 @@ a:focus-visible, button:focus-visible {
   flex: 1;
   text-align: center;
   padding: 3px 4px;
-  border: 2px solid var(--white);
+  border: 2px solid #ffffff;
   font: 700 9.5px/1 var(--pixel);
-  color: var(--ink);
+  color: #ffffff;
+  background: #000000;
 }
-.beam-led--a { background: var(--green); }
-.beam-led--b { background: var(--purple-hi); }
-.beam-led--c { background: var(--yellow); }
+.beam-led--a { background: #ffffff; color: #000000; }
+.beam-led--b { background: #000000; color: #ffffff; }
+.beam-led--c { background: #ffffff; color: #000000; }
 
 /* ==================== PANEL 2: BF-12C AUTHENTIC COLOR SCHEME (PRESERVED!) ==================== */
 .artifact--calc {
@@ -650,11 +650,11 @@ a:focus-visible, button:focus-visible {
 }
 .octo-keycap--hf:hover { background: #ffe44d; }
 
-/* ==================== PANEL 4: CLUBLOCKER (HIGH-CONTRAST BLACK + GREEN COURT) ==================== */
+/* ==================== PANEL 4: CLUBLOCKER (TOURNAMENT GREEN & HARD-COURT BLUE) ==================== */
 .artifact--tennis {
   grid-area: tennis;
-  background-color: var(--bg);
-  background-image: radial-gradient(circle, rgba(0, 255, 65, 0.24) 1.7px, transparent 1.8px);
+  background-color: #0d6e3a;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.16) 1.5px, transparent 1.6px);
   background-size: 9px 9px;
   padding: clamp(8px, 1.2vmin, 13px);
   gap: 7px;
@@ -666,13 +666,13 @@ a:focus-visible, button:focus-visible {
   min-height: 0;
   display: grid;
   place-items: center;
-  border: 2.5px solid var(--white);
+  border: 3px solid #111111;
   overflow: hidden;
-  background-color: #081f10;
+  background-color: #155fd1;
   background-image:
-    linear-gradient(90deg, transparent 48.5%, var(--green) 48.5% 51.5%, transparent 51.5%),
-    linear-gradient(0deg, transparent 48%, var(--green) 48% 52%, transparent 52%);
-  box-shadow: 3px 3px 0 var(--purple);
+    linear-gradient(90deg, transparent 48.5%, #ffffff 48.5% 51.5%, transparent 51.5%),
+    linear-gradient(0deg, transparent 48%, #ffffff 48% 52%, transparent 52%);
+  box-shadow: 3px 3px 0 #111111;
 }
 
 .racquet-balls {
@@ -712,12 +712,12 @@ a:focus-visible, button:focus-visible {
 
   .masthead {
     padding: 4px 8px;
-    box-shadow: 4px 4px 0 var(--purple);
+    box-shadow: 4px 4px 0 #000000;
   }
   .masthead__title {
     font-size: clamp(16px, 4.9vw, 23px);
     padding: 2px 9px 1px;
-    box-shadow: 3px 3px 0 var(--green);
+    box-shadow: 3px 3px 0 #e62129;
   }
   .thought-cloud { display: none; }
   .litho-chip--play { display: none; }
@@ -734,8 +734,8 @@ a:focus-visible, button:focus-visible {
   .arc-btn { height: 32px; }
   .coin-btn { display: none; }
 
-  .artifact { padding: 6px; gap: 4px; box-shadow: 4px 4px 0 var(--purple); }
-  .nameplate { font-size: 9.5px; padding: 2px 6px; box-shadow: 2px 2px 0 var(--green); }
+  .artifact { padding: 6px; gap: 4px; box-shadow: 4px 4px 0 #000000; }
+  .nameplate { font-size: 9.5px; padding: 2px 6px; }
   .beam-leds { display: none; }
   .calc-lcd-link { padding: 3px 6px; }
   .calc-lcd-num { font-size: 12px; }
@@ -765,8 +765,8 @@ a:focus-visible, button:focus-visible {
       max(8px, env(safe-area-inset-left));
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.85fr) minmax(0, 0.85fr);
   }
-  .masthead { padding: 3px 10px; box-shadow: 3px 3px 0 var(--purple); }
-  .masthead__title { font-size: clamp(15px, 4.2vh, 21px); padding: 2px 8px 1px; box-shadow: 2px 2px 0 var(--green); }
+  .masthead { padding: 3px 10px; box-shadow: 3px 3px 0 #000000; }
+  .masthead__title { font-size: clamp(15px, 4.2vh, 21px); padding: 2px 8px 1px; box-shadow: 2px 2px 0 #e62129; }
   .thought-cloud { display: none; }
   .litho-chip { height: 24px; padding: 0 7px; font-size: 9.5px; }
   .cabinet { padding: 6px; gap: 5px; box-shadow: 4px 4px 0 var(--green); }

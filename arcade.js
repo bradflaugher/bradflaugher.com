@@ -2,7 +2,7 @@
   'use strict';
 
   const GAMES = [
-    { title: 'Wurst', url: 'https://wurstgame.win', media: '/media/wurst-game.webp', still: '/media/stills/wurst-game.webp', alt: 'Wurst Game: 3D Bavarian grilling puzzle gameplay' },
+    { title: 'Wurst Game', url: 'https://wurstgame.win', media: '/media/wurst-game.webp', still: '/media/stills/wurst-game.webp', alt: 'Wurst Game: 3D Bavarian grilling puzzle gameplay' },
     { title: 'Shrew Train', url: 'https://shrewtrain.win', media: '/media/shrew-train.webp', still: '/media/stills/shrew-train.webp', alt: 'Shrew Train: nocturnal forest cantilever puzzle gameplay' },
     { title: 'Life of Golf', url: 'https://lifeofgolf.win', media: '/media/life-of-golf.webp', still: '/media/stills/life-of-golf.webp', alt: 'Life of Golf: isometric 3D golf puzzle card gameplay' },
     { title: 'FART BUBBLE', url: 'https://fartbubble.win', media: '/media/fartbubble.webp', still: '/media/stills/fartbubble.webp', alt: 'FART BUBBLE: ninja Sewer Pig arcade climber gameplay' },
