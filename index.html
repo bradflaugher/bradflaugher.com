@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Brad Flaugher</title>
+  <title>Brad Flaugher — Comic-Book Project Gallery &amp; Arcade</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Brad Flaugher on GitHub and ClubLocker.">
-  <meta name="theme-color" content="#0f0c0a">
-  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Brad Flaugher's maximalist comic-book gallery: browser arcade games, divid3 search router, bf-12c RPN financial calculator, GitHub, and ClubLocker.">
+  <meta name="theme-color" content="#ffd400">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://bradflaugher.com/">
 
   <!-- Favicons -->
@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="apple-touch-icon" sizes="144x144" href="/favicon-144x144.png">
 
-  <!-- Fonts -->
+  <!-- Local Fonts -->
   <link rel="preload" href="/fonts/Hack-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -25,68 +25,402 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bradflaugher.com/">
-  <meta property="og:title" content="Brad Flaugher">
-  <meta property="og:description" content="Brad Flaugher on GitHub and ClubLocker.">
+  <meta property="og:title" content="Brad Flaugher — Comic-Book Project Gallery &amp; Arcade">
+  <meta property="og:description" content="Maximalist comic-book gallery of Brad Flaugher's browser arcade games, divid3 search router, bf-12c financial calculator, GitHub, and ClubLocker.">
   <meta property="og:image" content="https://bradflaugher.com/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Terminal-style card: brad flaugher, with links to GitHub and ClubLocker.">
+  <meta property="og:image:alt" content="Comic-book cover for Brad Flaugher featuring a browser game arcade cabinet, divid3 search prism, bf-12c calculator, GitHub code rig, and tennis court.">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://bradflaugher.com/">
-  <meta name="twitter:title" content="Brad Flaugher">
-  <meta name="twitter:description" content="Brad Flaugher on GitHub and ClubLocker.">
+  <meta name="twitter:title" content="Brad Flaugher — Comic-Book Project Gallery &amp; Arcade">
+  <meta name="twitter:description" content="Maximalist comic-book gallery of Brad Flaugher's browser arcade games, divid3 search router, bf-12c financial calculator, GitHub, and ClubLocker.">
   <meta name="twitter:image" content="https://bradflaugher.com/og.png">
-  <meta name="twitter:image:alt" content="Terminal-style card: brad flaugher, with links to GitHub and ClubLocker.">
+  <meta name="twitter:image:alt" content="Comic-book cover for Brad Flaugher featuring a browser game arcade cabinet, divid3 search prism, bf-12c calculator, GitHub code rig, and tennis court.">
 
   <link rel="stylesheet" href="/site.css">
-  <style>
-    :root { --measure: 64rem; }
-    main { display: flex; flex-direction: column; justify-content: center; }
-    .name { font-size: clamp(36px, 10.5vw, 76px); line-height: 0.98; margin: 14px 0 0; display: flex; flex-wrap: wrap; column-gap: 0.32em; align-items: baseline; }
-
-    /* links: a stack of equal chips on a phone, one row when there's room */
-    .socials { list-style: none; display: grid; gap: 10px; margin-top: 26px; max-width: 340px; }
-    @media (min-width: 720px) { .socials { grid-auto-flow: column; grid-auto-columns: max-content; max-width: none; } }
-    .chip {
-      display: flex; align-items: center; gap: 12px;
-      min-height: 48px; padding: 10px 16px 10px 14px;
-      border: 1px solid var(--line-hi); border-radius: 6px;
-      background: var(--bg-1); color: var(--fg);
-      transition: border-color .15s, background .15s, transform .15s;
-    }
-    .chip:hover { color: var(--fg); border-color: var(--accent); background: var(--bg-2); transform: translateY(-1px); }
-    .chip svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
-    @media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
-  </style>
+  <script src="/arcade.js" defer></script>
 </head>
 <body>
-  <main>
-    <p class="prompt" aria-hidden="true"><span class="path">~/brad</span> <span class="sym">❯</span> whoami</p>
-    <h1 class="name"><span>brad</span><span class="last">flaugher<span class="caret" aria-hidden="true"></span></span></h1>
-    <ul class="socials" aria-label="Elsewhere">
-      <li>
-        <a class="chip" href="https://github.com/bradflaugher" rel="me noopener" aria-label="Brad Flaugher on GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          <span>github/bradflaugher</span>
-        </a>
-      </li>
-      <li>
-        <a class="chip" href="https://clublocker.com/users/387908" rel="me noopener" aria-label="Brad Flaugher on ClubLocker">
-          <svg viewBox="0 0 165 156" aria-hidden="true"><path d="M125.961 93.4446C130.803 101.451 139.592 106.802 149.631 106.802C150.727 106.802 151.808 106.736 152.87 106.612C140.238 135.623 109.656 155.897 78.0107 155.177C72.8735 155.249 67.8297 154.748 62.9326 153.742V124.466C67.8373 125.84 72.9188 126.484 78.0107 126.278C98.8231 126.327 118.51 112.526 125.961 93.4446ZM0.107422 74.1331C0.387811 32.3836 39.0817 -1.87626 78.0107 0.66626C107.088 1.44629 133.645 20.5984 144.206 46.7454C144.888 48.3931 145.544 50.0551 146.175 51.7307C142.668 52.1681 139.365 53.2628 136.394 54.887C135.991 53.4269 135.498 51.9897 134.919 50.5911C125.836 27.9465 101.595 12.9547 78.0107 14.4104C45.9956 15.2284 20.7196 44.9384 22.7246 74.1331C23.1358 93.3833 34.7496 110.097 50.3682 119.142V149.949C20.1185 137.8 -1.72608 106.26 0.107422 74.1331Z"/><path d="M78.1338 24.4836C82.2372 24.2141 86.367 24.4934 90.4229 25.2649V151.715C90.3593 151.721 82.7313 152.435 76.7471 151.715C70.7432 150.993 62.7946 151.609 62.7803 151.61V27.4534C67.6121 25.6907 72.7668 24.6458 78.1338 24.4836Z"/><circle cx="149.631" cy="79.1595" r="15.078" fill="#ff483a"/></svg>
-          <span>clublocker</span>
-        </a>
-      </li>
-    </ul>
-  </main>
+  <div class="comic-page">
+    <!-- ==================== COMIC COVER MASTHEAD ==================== -->
+    <header class="masthead">
+      <div class="masthead__top">
+        <div class="issue-box" aria-hidden="true">
+          <div class="issue-box__top">ISSUE</div>
+          <div class="issue-box__num">#01</div>
+          <div class="issue-box__price">0 DEPS!</div>
+        </div>
 
-  <footer class="status">
-    <div class="status__inner">
-      <span class="seg crumb">bradflaugher.com</span>
-      <nav class="seg" aria-label="Site"><a href="/" aria-current="page">home</a><span aria-hidden="true">·</span><a href="https://github.com/bradflaugher/bradflaugher.com" rel="noopener">src</a></nav>
-    </div>
-  </footer>
+        <div class="masthead__title-wrap">
+          <span class="masthead__kicker">★ DELUXE COLLECTOR'S EDITION ★</span>
+          <h1 class="masthead__title">BRAD FLAUGHER</h1>
+          <div class="masthead__sub">THE MAXIMALIST COMIC-BOOK PROJECT GALLERY!</div>
+        </div>
+
+        <div class="issue-seal" aria-hidden="true">
+          <div class="issue-seal__badge">APPROVED BY<br>PURE HTML</div>
+          <div class="issue-seal__bars"></div>
+        </div>
+      </div>
+
+      <nav class="jump-strip" aria-label="Comic panels">
+        <a class="comic-pill comic-pill--hot" href="#arcade">🕹️ Arcade (9 Games)</a>
+        <a class="comic-pill" href="#divid3">🔮 divid3 Search</a>
+        <a class="comic-pill" href="#github">💻 GitHub Code HQ</a>
+        <a class="comic-pill" href="#calculator">🧮 bf-12c Calculator</a>
+        <a class="comic-pill" href="#tennis">🎾 Court &amp; ClubLocker</a>
+      </nav>
+    </header>
+
+    <main class="comic-page">
+      <!-- ==================== HERO PANEL 1: THE INFINITE ARCADE ==================== -->
+      <section class="panel panel--arcade" id="arcade" aria-labelledby="arcade-heading">
+        <div class="panel__head">
+          <span class="caption-box">STEP RIGHT UP! NINE BROWSER GAMES — ZERO INSTALLS!</span>
+          <span class="sfx-burst" aria-hidden="true">INSERT COIN!</span>
+        </div>
+
+        <h2 class="panel__title" id="arcade-heading" style="color: #ffd400; text-shadow: 3px 3px 0 #141018;">
+          THE INFINITE BROWSER ARCADE
+        </h2>
+
+        <div class="arcade-layout">
+          <!-- Cartoon Arcade Cabinet -->
+          <div class="cabinet">
+            <div class="cabinet__marquee">
+              <span class="cabinet__marquee-title">★ BRAD'S ARCADE ★</span>
+              <span class="cabinet__led"><span class="cabinet__led-dot" aria-hidden="true"></span>FREE PLAY</span>
+            </div>
+
+            <div class="crt-bezel">
+              <div class="crt-screen">
+                <span class="crt-badge" id="arcade-crt-badge">3D GRILL PUZZLE</span>
+                <span class="crt-counter" id="arcade-crt-counter">01 / 09</span>
+                <div id="arcade-crt-slot" style="width:100%;height:100%;">
+                  <!-- Fallback SVG when JS is disabled -->
+                  <svg class="crt-scene" viewBox="0 0 480 270" role="img" aria-label="Wurst Game: sizzling Bavarian sausages on a hot steel grill">
+                    <rect width="480" height="270" fill="#38b6ff"/>
+                    <rect x="0" y="175" width="480" height="95" fill="#43b549"/>
+                    <polygon points="75,115 405,115 445,235 35,235" fill="#d9e2ec" stroke="#141018" stroke-width="5"/>
+                    <polygon points="105,130 375,130 402,216 78,216" fill="#2d2633" stroke="#141018" stroke-width="4"/>
+                    <rect x="132" y="138" width="128" height="28" rx="14" fill="#c94b24" stroke="#141018" stroke-width="4"/>
+                    <rect x="275" y="160" width="84" height="26" rx="13" fill="#e06b34" stroke="#141018" stroke-width="4"/>
+                    <rect x="148" y="184" width="96" height="24" rx="12" fill="#f0c869" stroke="#141018" stroke-width="4"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="cabinet__deck">
+              <div class="joystick-group">
+                <div class="joystick" id="arcade-joystick" aria-hidden="true">
+                  <div class="joystick__knob"></div>
+                </div>
+                <div class="arcade-controls">
+                  <button type="button" class="arcade-btn arcade-btn--prev" id="arcade-prev" aria-label="Previous game">◀ PREV</button>
+                  <button type="button" class="arcade-btn arcade-btn--next" id="arcade-next" aria-label="Next game">NEXT ▶</button>
+                  <button type="button" class="arcade-btn arcade-btn--pause" id="arcade-pause" aria-label="Toggle auto-scroll" aria-pressed="false">❚❚ AUTO</button>
+                </div>
+              </div>
+              <div class="coin-slot" aria-hidden="true">25¢ · 9 LOADED</div>
+            </div>
+          </div>
+
+          <!-- Active Game Dossier -->
+          <div class="game-dossier" aria-live="polite">
+            <span class="game-dossier__tag" id="arcade-tag">3D GRILL PUZZLE</span>
+            <h3 class="game-dossier__title" id="arcade-title">Wurst Game</h3>
+            <p class="game-dossier__desc" id="arcade-desc">
+              Infinite 3D Bavarian Oktoberfest grilling puzzle with three wurst sizes, hot grills, butter slides, stubborn beer-hall patrons, and an exact in-browser solver.
+            </p>
+            <p class="game-dossier__url" id="arcade-url">wurstgame.win</p>
+            <div class="game-specs" aria-hidden="true">
+              <div class="game-spec"><span class="game-spec__k">RUNTIME</span><span class="game-spec__v">100% Browser</span></div>
+              <div class="game-spec"><span class="game-spec__k">CONTROLS</span><span class="game-spec__v">Desktop + Touch</span></div>
+              <div class="game-spec"><span class="game-spec__k">INSTALL</span><span class="game-spec__v">Zero Setup</span></div>
+              <div class="game-spec"><span class="game-spec__k">PRICE</span><span class="game-spec__v">Free Play!</span></div>
+            </div>
+            <div class="btn-row">
+              <a class="comic-btn comic-btn--crimson" id="arcade-play" href="https://wurstgame.win" rel="noopener">▶ PLAY NOW</a>
+              <a class="comic-btn comic-btn--paper" id="arcade-src" href="https://github.com/bradflaugher/wurst-game" rel="noopener">SOURCE ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrolling Cartridge Rail -->
+        <div class="cartridge-rail-wrap">
+          <div class="cartridge-rail-label">
+            <span>📼 SELECT CARTRIDGE (SCROLLS AUTOMATICALLY)</span>
+            <span>← / → KEYS WORK TOO!</span>
+          </div>
+          <div class="cartridge-rail" id="arcade-rail">
+            <!-- No-JS fallback links (upgraded to interactive buttons by arcade.js) -->
+            <a class="cartridge is-active" href="https://wurstgame.win" rel="noopener"><span class="cartridge__num">01</span><span>Wurst Game</span></a>
+            <a class="cartridge" href="https://shrewtrain.win" rel="noopener"><span class="cartridge__num">02</span><span>Shrew Train</span></a>
+            <a class="cartridge" href="https://lifeofgolf.win" rel="noopener"><span class="cartridge__num">03</span><span>Life of Golf</span></a>
+            <a class="cartridge" href="https://fartbubble.win" rel="noopener"><span class="cartridge__num">04</span><span>FART BUBBLE</span></a>
+            <a class="cartridge" href="https://sneakysneaky.win" rel="noopener"><span class="cartridge__num">05</span><span>Sneaky Sneaky</span></a>
+            <a class="cartridge" href="https://open-world.win" rel="noopener"><span class="cartridge__num">06</span><span>Open World (Web)</span></a>
+            <a class="cartridge" href="https://pippippow.win" rel="noopener"><span class="cartridge__num">07</span><span>Pip Pip Pow!</span></a>
+            <a class="cartridge" href="https://boxtickerchess.win" rel="noopener"><span class="cartridge__num">08</span><span>Box-Ticker Chess</span></a>
+            <a class="cartridge" href="https://post-training.win" rel="noopener"><span class="cartridge__num">09</span><span>post-training</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SPREAD ROW 2: DIVID3 + GITHUB ==================== -->
+      <div class="comic-spread comic-spread--asymmetric-left">
+        <!-- PANEL 2: DIVID3 SEARCH ROUTER -->
+        <section class="panel panel--divid3" id="divid3" aria-labelledby="divid3-heading">
+          <div class="panel__head">
+            <span class="caption-box caption-box--cyan">MEANWHILE, IN THE SEARCH BAR...</span>
+            <span class="sfx-burst sfx-burst--yellow" aria-hidden="true">ZAP!</span>
+          </div>
+
+          <h2 class="panel__title" id="divid3-heading">DIVID3: THE SEARCH PRISM</h2>
+          <p class="panel__copy">
+            Type once, route smart! <strong>divid3</strong> embeds your query right inside the browser and beams it straight to the best search engine — Maps, AI answers, Shopping, or whatever you pick.
+          </p>
+
+          <div class="query-pills" role="group" aria-label="Try sample divid3 queries">
+            <button type="button" class="query-pill" data-prism-route="maps" aria-pressed="true">"ramen near me"</button>
+            <button type="button" class="query-pill" data-prism-route="ai" aria-pressed="false">"why is the sky blue"</button>
+            <button type="button" class="query-pill" data-prism-route="shop" aria-pressed="false">"used thinkpad x230"</button>
+          </div>
+
+          <div class="prism-stage">
+            <svg viewBox="0 0 460 175" role="img" aria-label="Cartoon search prism splitting a query beam into Maps, AI Answers, and Shopping destinations">
+              <rect width="460" height="175" rx="8" fill="#141021"/>
+              <!-- Incoming query box & beam -->
+              <rect x="12" y="66" width="144" height="42" rx="8" fill="#fffbe9" stroke="#00d2ff" stroke-width="3"/>
+              <text id="prism-query-text" x="84" y="92" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#141018">"ramen near me"</text>
+              <line x1="156" y1="87" x2="214" y2="87" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+              <!-- Crystal Prism -->
+              <polygon points="245,30 296,136 194,136" fill="#00d2ff" fill-opacity="0.28" stroke="#ffd400" stroke-width="4.5"/>
+              <polygon points="245,48 278,124 212,124" fill="#ff5ec4" fill-opacity="0.35"/>
+              <text x="245" y="106" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="18" fill="#ffffff">÷3</text>
+              <!-- Routed Laser Beams -->
+              <line id="beam-maps" x1="274" y1="74" x2="352" y2="34" stroke="#1ae67a" stroke-width="6" stroke-linecap="round" opacity="1"/>
+              <line id="beam-ai" x1="284" y1="88" x2="352" y2="88" stroke="#00d2ff" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
+              <line id="beam-shop" x1="276" y1="104" x2="352" y2="142" stroke="#ff5ec4" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
+              <!-- Destination Chips -->
+              <g font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">
+                <rect x="352" y="18" width="96" height="32" rx="7" fill="#1ae67a" stroke="#141018" stroke-width="3"/>
+                <text x="400" y="38" fill="#141018">MAPS ↗</text>
+
+                <rect x="352" y="72" width="96" height="32" rx="7" fill="#00d2ff" stroke="#141018" stroke-width="3"/>
+                <text x="400" y="92" fill="#141018">AI ↗</text>
+
+                <rect x="352" y="126" width="96" height="32" rx="7" fill="#ff5ec4" stroke="#141018" stroke-width="3"/>
+                <text x="400" y="146" fill="#141018">SHOP ↗</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="btn-row">
+            <a class="comic-btn comic-btn--cyan" href="https://divid3.com" rel="noopener">LAUNCH DIVID3.COM ↗</a>
+            <a class="comic-btn comic-btn--paper" href="https://github.com/bradflaugher/divid3" rel="noopener">GITHUB</a>
+          </div>
+        </section>
+
+        <!-- PANEL 3: GITHUB CODE HQ -->
+        <section class="panel panel--github" id="github" aria-labelledby="github-heading">
+          <div class="panel__head">
+            <span class="caption-box caption-box--pink">BACK AT THE CODING LAIR...</span>
+            <span class="speech" aria-hidden="true">SHIP IT!</span>
+          </div>
+
+          <h2 class="panel__title" id="github-heading" style="color: #c8ff1a; text-shadow: 3px 3px 0 #141018;">
+            GITHUB CODE HQ
+          </h2>
+          <p class="panel__copy" style="color: #e4d8ff;">
+            Every game, on-device AI experiment, Android app, and Game Boy ROM lives out in the open. Fork it, poke it, build it!
+          </p>
+
+          <div class="code-rig">
+            <div class="code-rig__bar">
+              <span class="code-rig__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>~/brad/repos</span>
+            </div>
+            <div class="code-rig__body">
+              <div><span class="code-rig__prompt">❯</span> <span class="code-rig__cmd">whoami</span></div>
+              <span class="code-rig__out">github.com/bradflaugher</span>
+              <div style="margin-top:6px;"><span class="code-rig__prompt">❯</span> <span class="code-rig__cmd">ls --featured</span></div>
+              <span class="code-rig__out">divid3/  bf-12c/  wurst-game/  shrew-train/  post-training/  PokerSI/</span>
+              <div class="contrib-grid" aria-hidden="true">
+                <i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i>
+                <i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l4"></i><i class="l3"></i><i class="l2"></i>
+                <i class="l2"></i><i class="l4"></i><i class="l3"></i><i class="l1"></i><i class="l4"></i><i class="l3"></i><i class="l2"></i>
+                <i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l4"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <a class="comic-btn comic-btn--lime" href="https://github.com/bradflaugher" rel="me noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              GITHUB / BRADFLAUGHER ↗
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== SPREAD ROW 3: BF-12C + TENNIS / CLUBLOCKER ==================== -->
+      <div class="comic-spread comic-spread--asymmetric-right">
+        <!-- PANEL 4: BF-12C FINANCIAL CALCULATOR -->
+        <section class="panel panel--calc" id="calculator" aria-labelledby="calc-heading">
+          <div class="panel__head">
+            <span class="caption-box caption-box--orange">34 DIGITS OF PURE RPN!</span>
+            <span class="sfx-burst sfx-burst--cyan" aria-hidden="true">KA-CHING!</span>
+          </div>
+
+          <h2 class="panel__title" id="calc-heading">BF-12C FINANCIAL CALCULATOR</h2>
+          <p class="panel__copy">
+            A hyper-modern Android homage to the classic HP-12C: real Reverse Polish Notation, the authentic 4×10 keyboard, 34 significant digits, and an 80s phosphor green-screen display. Tap a key!
+          </p>
+
+          <div class="calc-body">
+            <div class="calc-bezel">
+              <div class="calc-lcd" id="bf12c-lcd" aria-live="polite">-1,580.17</div>
+              <div class="calc-badge">bf-12c<small>RPN FIN</small></div>
+            </div>
+            <div class="calc-keys" role="group" aria-label="Interactive bf-12c preview keys">
+              <button type="button" class="calc-key" data-calc-val="N">n</button>
+              <button type="button" class="calc-key" data-calc-val="i">i</button>
+              <button type="button" class="calc-key" data-calc-val="PV">PV</button>
+              <button type="button" class="calc-key" data-calc-val="PMT">PMT</button>
+              <button type="button" class="calc-key" data-calc-val="FV">FV</button>
+              <button type="button" class="calc-key calc-key--f" data-calc-val="f">f</button>
+              <button type="button" class="calc-key calc-key--g" data-calc-val="g">g</button>
+              <button type="button" class="calc-key calc-key--enter" data-calc-val="ENTER">ENTER</button>
+              <button type="button" class="calc-key" data-calc-val="CLX">CLx</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <a class="comic-btn" href="https://bradflaugher.github.io/bf-12c/" rel="noopener">BF-12C SITE ↗</a>
+            <a class="comic-btn comic-btn--crimson" href="https://play.google.com/store/apps/details?id=com.bradflaugher.bf12c" rel="noopener">GOOGLE PLAY</a>
+            <a class="comic-btn comic-btn--paper" href="https://github.com/bradflaugher/bf-12c" rel="noopener">GITHUB</a>
+          </div>
+        </section>
+
+        <!-- PANEL 5: TENNIS & CLUBLOCKER -->
+        <section class="panel panel--tennis" id="tennis" aria-labelledby="tennis-heading">
+          <div class="panel__head">
+            <span class="caption-box caption-box--lime">OFF THE KEYBOARD, ON THE COURT!</span>
+            <span class="sfx-burst sfx-burst--lime" aria-hidden="true">THWACK!</span>
+          </div>
+
+          <h2 class="panel__title" id="tennis-heading">MATCH POINT &amp; CLUBLOCKER</h2>
+          <p class="panel__copy">
+            When the terminal closes, the racquets come out. Chasing lines, hitting clean winners, and logging matches over on <strong>ClubLocker</strong>.
+          </p>
+
+          <div class="tennis-stage">
+            <svg viewBox="0 0 500 215" role="img" aria-label="Comic-book tennis hard court with a racquet smashing an optic-yellow tennis ball over the net">
+              <!-- Outer green & inner blue hard court -->
+              <rect width="500" height="215" fill="#169859"/>
+              <polygon points="82,28 418,28 468,196 32,196" fill="#1b6fe8" stroke="#ffffff" stroke-width="5"/>
+              <!-- Service lines & center line -->
+              <line x1="126" y1="28" x2="88" y2="196" stroke="#ffffff" stroke-width="3.5"/>
+              <line x1="374" y1="28" x2="412" y2="196" stroke="#ffffff" stroke-width="3.5"/>
+              <line x1="108" y1="106" x2="392" y2="106" stroke="#ffffff" stroke-width="3.5"/>
+              <line x1="250" y1="28" x2="250" y2="106" stroke="#ffffff" stroke-width="3.5"/>
+              <!-- Net across court -->
+              <line x1="34" y1="128" x2="466" y2="128" stroke="#141018" stroke-width="7"/>
+              <line x1="34" y1="126" x2="466" y2="126" stroke="#ffffff" stroke-width="4"/>
+              <g stroke="rgba(255,255,255,0.45)" stroke-width="1.5">
+                <line x1="70" y1="128" x2="70" y2="146"/><line x1="115" y1="128" x2="115" y2="146"/>
+                <line x1="160" y1="128" x2="160" y2="146"/><line x1="205" y1="128" x2="205" y2="146"/>
+                <line x1="250" y1="128" x2="250" y2="146"/><line x1="295" y1="128" x2="295" y2="146"/>
+                <line x1="340" y1="128" x2="340" y2="146"/><line x1="385" y1="128" x2="385" y2="146"/>
+                <line x1="430" y1="128" x2="430" y2="146"/>
+              </g>
+              <!-- Speed lines & Ball trajectory -->
+              <path d="M138 158 Q250 18 378 74" fill="none" stroke="#c8ff1a" stroke-width="5" stroke-dasharray="10 7"/>
+              <!-- Cartoon Tennis Racquet -->
+              <g transform="translate(132, 148) rotate(-32)">
+                <rect x="-6" y="34" width="12" height="44" rx="5" fill="#ff2e55" stroke="#141018" stroke-width="3.5"/>
+                <ellipse cx="0" cy="0" rx="28" ry="38" fill="rgba(255,255,255,0.22)" stroke="#141018" stroke-width="5"/>
+                <ellipse cx="0" cy="0" rx="23" ry="33" fill="none" stroke="#ffd400" stroke-width="3"/>
+                <g stroke="#ffffff" stroke-width="1.5" opacity="0.85">
+                  <line x1="-12" y1="-30" x2="-12" y2="30"/><line x1="0" y1="-33" x2="0" y2="33"/><line x1="12" y1="-30" x2="12" y2="30"/>
+                  <line x1="-22" y1="-14" x2="22" y2="-14"/><line x1="-24" y1="0" x2="24" y2="0"/><line x1="-22" y1="14" x2="22" y2="14"/>
+                </g>
+              </g>
+              <!-- Glowing Optic-Yellow Tennis Ball -->
+              <g transform="translate(382, 74)">
+                <circle r="24" fill="#c8ff1a" stroke="#141018" stroke-width="4.5"/>
+                <path d="M-16 -14 Q-4 0 -16 14" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M16 -14 Q4 0 16 14" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+              </g>
+              <!-- ACE! Speech Burst -->
+              <g transform="translate(278, 52) rotate(-6)">
+                <rect x="-42" y="-16" width="84" height="32" rx="10" fill="#ffd400" stroke="#141018" stroke-width="3.5"/>
+                <text x="0" y="6" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="18" fill="#141018">ACE!</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="btn-row">
+            <a class="comic-btn comic-btn--lime" href="https://clublocker.com/users/387908" rel="me noopener">
+              <svg width="18" height="18" viewBox="0 0 165 156" fill="currentColor" aria-hidden="true"><path d="M125.961 93.4446C130.803 101.451 139.592 106.802 149.631 106.802C150.727 106.802 151.808 106.736 152.87 106.612C140.238 135.623 109.656 155.897 78.0107 155.177C72.8735 155.249 67.8297 154.748 62.9326 153.742V124.466C67.8373 125.84 72.9188 126.484 78.0107 126.278C98.8231 126.327 118.51 112.526 125.961 93.4446ZM0.107422 74.1331C0.387811 32.3836 39.0817 -1.87626 78.0107 0.66626C107.088 1.44629 133.645 20.5984 144.206 46.7454C144.888 48.3931 145.544 50.0551 146.175 51.7307C142.668 52.1681 139.365 53.2628 136.394 54.887C135.991 53.4269 135.498 51.9897 134.919 50.5911C125.836 27.9465 101.595 12.9547 78.0107 14.4104C45.9956 15.2284 20.7196 44.9384 22.7246 74.1331C23.1358 93.3833 34.7496 110.097 50.3682 119.142V149.949C20.1185 137.8 -1.72608 106.26 0.107422 74.1331Z"/><path d="M78.1338 24.4836C82.2372 24.2141 86.367 24.4934 90.4229 25.2649V151.715C90.3593 151.721 82.7313 152.435 76.7471 151.715C70.7432 150.993 62.7946 151.609 62.7803 151.61V27.4534C67.6121 25.6907 72.7668 24.6458 78.1338 24.4836Z"/><circle cx="149.631" cy="79.1595" r="15.078" fill="#ff2e55"/></svg>
+              CLUBLOCKER PROFILE ↗
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PANEL 6: BONUS COLLECTOR'S STRIP ==================== -->
+      <section class="panel panel--bonus" aria-labelledby="bonus-heading">
+        <div class="panel__head">
+          <span class="caption-box">AND EVEN MORE IN THE VAULT!</span>
+          <span class="speech" aria-hidden="true">ANDROID · GAME BOY · ON-DEVICE AI</span>
+        </div>
+        <h2 class="panel__title" id="bonus-heading" style="margin-bottom: 14px;">BONUS COLLECTOR'S STRIP</h2>
+        <div class="bonus-grid">
+          <a class="mini-card" href="https://github.com/bradflaugher/PokerSI" rel="noopener">
+            <span class="mini-card__kicker">ANDROID + LLAMA.CPP</span>
+            <span class="mini-card__name">PokerSI &amp; Genaro</span>
+            <span class="mini-card__desc">Texas Hold'em on the phone against fine-tuned on-device models.</span>
+          </a>
+          <a class="mini-card" href="https://github.com/bradflaugher/blauncher" rel="noopener">
+            <span class="mini-card__kicker">ANDROID LAUNCHER</span>
+            <span class="mini-card__name">blauncher</span>
+            <span class="mini-card__desc">Minimal launcher that learns which apps you open and when.</span>
+          </a>
+          <a class="mini-card" href="https://github.com/bradflaugher/bout-that-action" rel="noopener">
+            <span class="mini-card__kicker">ANDROID ACTION</span>
+            <span class="mini-card__name">'Bout That Action</span>
+            <span class="mini-card__desc">Drop in from the roof and take the tower down floor by floor.</span>
+          </a>
+          <a class="mini-card" href="https://github.com/bradflaugher/CozyGrams" rel="noopener">
+            <span class="mini-card__kicker">ANDROID TV CO-OP</span>
+            <span class="mini-card__name">CozyGrams</span>
+            <span class="mini-card__desc">Couch co-op nonograms for Android TV.</span>
+          </a>
+          <a class="mini-card" href="https://github.com/bradflaugher/open-world" rel="noopener">
+            <span class="mini-card__kicker">GAME BOY CARTRIDGES</span>
+            <span class="mini-card__name">GB Homebrew</span>
+            <span class="mini-card__desc">open-world, infinite-best, alignment &amp; speedy-purple-peter.</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== COMIC COLOPHON FOOTER ==================== -->
+    <footer class="colophon">
+      <span>BRADFLAUGHER.COM · ISSUE #01 · 100% SELF-CONTAINED (ZERO EXTERNAL DEPS)</span>
+      <nav aria-label="Site">
+        <a href="/" aria-current="page">HOME</a>
+        <span aria-hidden="true"> · </span>
+        <a href="https://github.com/bradflaugher/bradflaugher.com" rel="noopener">VIEW SOURCE</a>
+      </nav>
+    </footer>
+  </div>
 </body>
 </html>
