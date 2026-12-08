@@ -518,12 +518,11 @@ a:focus-visible, button:focus-visible {
 .beam-led--b { background: var(--white); }
 .beam-led--c { background: var(--red); color: var(--white); }
 
-/* ==================== ARTIFACT 2: BF-12C LITHO CALCULATOR ==================== */
+/* ==================== ARTIFACT 2: BF-12C AUTHENTIC COLOR SCHEME ==================== */
 .artifact--calc {
   grid-area: calc;
-  background-color: var(--paper-hi);
-  background-image: radial-gradient(circle, rgba(17, 17, 17, 0.1) 1.5px, transparent 1.6px);
-  background-size: 9px 9px;
+  background:
+    linear-gradient(180deg, #d8ae48 0 18%, #111111 18% 19.5%, #201d1a 19.5% 100%);
   padding: clamp(8px, 1.2vmin, 13px);
   gap: 7px;
 }
@@ -534,12 +533,12 @@ a:focus-visible, button:focus-visible {
   justify-content: flex-end;
   padding: clamp(5px, 0.9vh, 9px) 10px;
   border: 3px solid var(--ink);
-  background: var(--ink);
+  background: #0c2115;
 }
 
 .calc-lcd-num {
   font: 700 clamp(15px, 2vw, 22px)/1 var(--pixel);
-  color: var(--lime);
+  color: #3dff8b;
   letter-spacing: 0.06em;
   overflow: hidden;
   white-space: nowrap;
@@ -556,32 +555,32 @@ a:focus-visible, button:focus-visible {
 
 .ckey {
   border: 2.5px solid var(--ink);
-  background: var(--white);
-  color: var(--ink);
+  background: #36312d;
+  color: #f7f1e1;
   font: 700 clamp(10px, 1.1vw, 12px)/1 var(--pixel);
   cursor: pointer;
   box-shadow: 2px 2px 0 var(--ink);
   transition: transform 0.08s ease;
 }
-.ckey:hover { background: var(--paper); }
+.ckey:hover { background: #4a433d; }
 .ckey:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
-.ckey--f { background: var(--red); color: var(--white); }
-.ckey--f:hover { background: #c91820; }
-.ckey--g { background: var(--cyan); color: var(--ink); }
-.ckey--g:hover { background: #1ca3ec; }
+.ckey--f { background: #f08a18; color: var(--ink); }
+.ckey--f:hover { background: #ff9d2e; }
+.ckey--g { background: #35b8e8; color: var(--ink); }
+.ckey--g:hover { background: #52c8f5; }
 .ckey--go {
-  background: var(--yellow);
+  background: #d8ae48;
   color: var(--ink);
   display: grid;
   place-items: center;
   text-decoration: none;
 }
 
-/* ==================== ARTIFACT 3: GITHUB BEN-DAY CODE HQ ==================== */
+/* ==================== ARTIFACT 3: GITHUB GREEN CONTRIBUTION VIEW ==================== */
 .artifact--github {
   grid-area: github;
-  background-color: var(--yellow);
-  background-image: radial-gradient(circle, rgba(17, 17, 17, 0.14) 1.6px, transparent 1.7px);
+  background-color: #161b22;
+  background-image: radial-gradient(circle, rgba(57, 211, 83, 0.14) 1.5px, transparent 1.6px);
   background-size: 9px 9px;
   padding: clamp(8px, 1.2vmin, 13px);
   gap: 8px;
@@ -596,20 +595,20 @@ a:focus-visible, button:focus-visible {
   gap: clamp(3px, 0.6vmin, 6px);
   padding: clamp(6px, 1vmin, 9px);
   border: 3.5px solid var(--ink);
-  background: var(--white);
+  background: #0d1117;
   cursor: pointer;
 }
 
 .led-cell {
-  border-radius: 50%;
-  border: 2px solid var(--ink);
-  background: var(--paper);
+  border-radius: 3px;
+  border: 1.5px solid #090d12;
+  background: #161b22;
   transition: transform 0.16s ease, background 0.16s ease;
 }
-.led-cell.l1 { background: var(--cyan); }
-.led-cell.l2 { background: var(--blue); }
-.led-cell.l3 { background: var(--red); }
-.led-matrix.is-pulsing .led-cell { transform: scale(1.18); background: var(--yellow); }
+.led-cell.l1 { background: #0e4429; }
+.led-cell.l2 { background: #26a641; }
+.led-cell.l3 { background: #39d353; }
+.led-matrix.is-pulsing .led-cell { transform: scale(1.14); background: #56f06e; }
 
 .code-links {
   flex: none;
@@ -625,24 +624,24 @@ a:focus-visible, button:focus-visible {
   gap: 6px;
   padding: clamp(6px, 1vh, 10px) 8px;
   border: 3.5px solid var(--ink);
-  background: var(--ink);
-  color: var(--white);
+  background: #39d353;
+  color: var(--ink);
   font: 900 clamp(11px, 1.2vw, 14px)/1 var(--display);
   letter-spacing: 0.05em;
-  box-shadow: 4px 4px 0 var(--red);
+  box-shadow: 4px 4px 0 var(--ink);
   transition: transform 0.08s ease;
   white-space: nowrap;
 }
-.octo-keycap:hover { background: var(--blue); }
-.octo-keycap:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--red); }
+.octo-keycap:hover { background: #56f06e; }
+.octo-keycap:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 
 .octo-keycap--hf {
-  background: var(--white);
+  background: var(--yellow);
   color: var(--ink);
-  box-shadow: 4px 4px 0 var(--blue);
+  box-shadow: 4px 4px 0 var(--ink);
 }
-.octo-keycap--hf:hover { background: var(--cyan); color: var(--ink); }
-.octo-keycap--hf:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--blue); }
+.octo-keycap--hf:hover { background: #ffe44d; color: var(--ink); }
+.octo-keycap--hf:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 
 /* ==================== ARTIFACT 4: TENNIS & CLUBLOCKER POP-ART PANEL ==================== */
 .artifact--tennis {
@@ -669,15 +668,22 @@ a:focus-visible, button:focus-visible {
   box-shadow: 3px 3px 0 var(--ink);
 }
 
-.tennis-ball {
-  width: clamp(58px, 11vmin, 98px);
-  height: clamp(58px, 11vmin, 98px);
+.racquet-balls {
+  width: 92%;
+  height: 92%;
+  max-width: 240px;
+  max-height: 190px;
+  display: block;
+}
+.racquet-balls .rball {
   transition: transform 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
 }
-.court-link:hover .tennis-ball,
-.court-link:active .tennis-ball {
-  transform: scale(1.1) rotate(16deg);
-}
+.court-link:hover .racquet-balls .rball--1 { transform: translate(-2px, -3px) rotate(-10deg); }
+.court-link:hover .racquet-balls .rball--2 { transform: translate(3px, -2px) rotate(12deg); }
+.court-link:hover .racquet-balls .rball--3 { transform: translate(-2px, 2px) scale(1.08); }
+.court-link:hover .racquet-balls .rball--4 { transform: translate(2px, 2px) scale(1.1); }
 
 .ace-sticker {
   position: absolute;
