@@ -130,13 +130,14 @@ a:focus-visible, button:focus-visible {
 }
 
 .masthead__title {
-  font: 900 clamp(20px, 3.4vw, 42px)/0.95 var(--display);
+  font: 900 clamp(20px, 3.2vw, 38px)/1 var(--display);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--white);
-  -webkit-text-stroke: 2px var(--ink);
-  paint-order: stroke fill;
-  text-shadow: 3px 3px 0 var(--purple), 6px 6px 0 var(--green);
+  color: var(--purple);
+  background: var(--white);
+  border: 3px solid var(--ink);
+  padding: 3px 12px 2px;
+  box-shadow: 4px 4px 0 var(--green);
   white-space: nowrap;
 }
 
@@ -311,7 +312,6 @@ a:focus-visible, button:focus-visible {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   gap: 7px;
   padding: clamp(7px, 1.1vmin, 11px);
@@ -319,13 +319,19 @@ a:focus-visible, button:focus-visible {
   background: var(--bg);
 }
 
+.crt-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+
 .crt-link {
   position: relative;
-  flex: 0 1 auto;
-  width: 100%;
-  max-height: calc(100% - 22px);
-  aspect-ratio: 16 / 10;
-  min-height: 0;
+  width: min(100cqw, calc(100cqh * 1.6));
+  height: min(100cqh, calc(100cqw / 1.6));
   display: block;
   border: 2.5px solid var(--green);
   overflow: hidden;
@@ -721,9 +727,9 @@ a:focus-visible, button:focus-visible {
     box-shadow: 4px 4px 0 var(--purple);
   }
   .masthead__title {
-    font-size: clamp(16px, 4.9vw, 24px);
-    -webkit-text-stroke: 1.4px var(--ink);
-    text-shadow: 2px 2px 0 var(--purple), 4px 4px 0 var(--green);
+    font-size: clamp(16px, 4.9vw, 23px);
+    padding: 2px 9px 1px;
+    box-shadow: 3px 3px 0 var(--green);
   }
   .thought-cloud { display: none; }
   .litho-chip--play { display: none; }
@@ -758,7 +764,7 @@ a:focus-visible, button:focus-visible {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.85fr) minmax(0, 0.85fr);
   }
   .masthead { padding: 3px 10px; box-shadow: 3px 3px 0 var(--purple); }
-  .masthead__title { font-size: clamp(15px, 4.2vh, 22px); -webkit-text-stroke: 1.2px var(--ink); text-shadow: 2px 2px 0 var(--purple), 3px 3px 0 var(--green); }
+  .masthead__title { font-size: clamp(15px, 4.2vh, 21px); padding: 2px 8px 1px; box-shadow: 2px 2px 0 var(--green); }
   .thought-cloud { display: none; }
   .litho-chip { height: 24px; padding: 0 7px; font-size: 9.5px; }
   .cabinet { padding: 6px; gap: 5px; box-shadow: 4px 4px 0 var(--green); }
