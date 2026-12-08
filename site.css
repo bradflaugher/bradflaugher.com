@@ -692,19 +692,6 @@ a:focus-visible, button:focus-visible {
 .court-link:hover .racquet-balls .rball--3 { transform: translate(-2px, 2px) scale(1.08); }
 .court-link:hover .racquet-balls .rball--4 { transform: translate(2px, 2px) scale(1.1); }
 
-.ace-sticker {
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  padding: 3px 8px;
-  border: 2px solid var(--white);
-  background: var(--purple);
-  color: var(--yellow);
-  font: 900 11px/1 var(--display);
-  transform: rotate(7deg);
-  box-shadow: 2px 2px 0 var(--green);
-}
-
 /* ==================== MOBILE ZERO-SCROLL PORTRAIT SHRINE ==================== */
 @media (max-width: 759px) and (min-height: 501px) {
   .shrine {
@@ -800,7 +787,6 @@ a:focus-visible, button:focus-visible {
   .ckey { font-size: 8.5px; }
   .code-links { gap: 4px; }
   .octo-keycap { padding: 4px 3px; font-size: 8.5px; gap: 2px; }
-  .ace-sticker { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
