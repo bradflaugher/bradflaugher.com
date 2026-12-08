@@ -13,7 +13,10 @@
     { title: 'post-training', url: 'https://post-training.win', media: '/media/post-training.webp', still: '/media/stills/post-training.webp', alt: 'post-training: 11.8M browser language model word game' },
     { title: "'Bout That Action", url: 'https://play.google.com/store/apps/details?id=com.bradflaugher.aboutthataction', media: '/media/bout-that-action.webp', still: '/media/stills/bout-that-action.webp', alt: "'Bout That Action: drop in from the roof and clear the tower on Android" },
     { title: 'PokerSI', url: 'https://play.google.com/store/apps/details?id=com.bradflaugher.pokersi', media: '/media/pokersi.gif', still: '/media/stills/pokersi.webp', alt: 'PokerSI: Texas Holdem on Android against on-device AI opponents' },
-    { title: 'CozyGrams', url: 'https://play.google.com/store/apps/details?id=com.cozygrams.tv', media: '/media/cozygrams.gif', still: '/media/stills/cozygrams.webp', alt: 'CozyGrams: couch co-op nonograms for Android TV' }
+    { title: 'CozyGrams', url: 'https://play.google.com/store/apps/details?id=com.cozygrams.tv', media: '/media/cozygrams.gif', still: '/media/stills/cozygrams.webp', alt: 'CozyGrams: couch co-op nonograms for Android TV' },
+    { title: 'Infinite Best', url: 'https://github.com/bradflaugher/infinite-best', media: '/media/infinite-best.gif', still: '/media/stills/infinite-best.webp', alt: 'Infinite Best: endless sliding puzzle game for Game Boy and Game Boy Color', pixel: true },
+    { title: 'Speedy Purple Peter', url: 'https://github.com/bradflaugher/speedy-purple-peter', media: '/media/speedy-purple-peter.gif', still: '/media/stills/speedy-purple-peter.webp', alt: 'Speedy Purple Peter: endless speedrun platformer for Game Boy and Game Boy Color', pixel: true },
+    { title: 'Alignment', url: 'https://github.com/bradflaugher/alignment', media: '/media/alignment.gif', still: '/media/stills/alignment.webp', alt: 'Alignment: gravity-flipping mech action game for Game Boy and Game Boy Color', pixel: true }
   ];
 
   // --- 1. High-Contrast Arcade Cabinet + Page-Wide Swipe Control ---
@@ -74,6 +77,7 @@
       if (crtStill) crtStill.srcset = game.still;
       crtImg.src = reducedMotion ? game.still : game.media;
       crtImg.alt = game.alt;
+      crtImg.classList.toggle('crt-media--pixel', Boolean(game.pixel));
       if (marqueeTitle) marqueeTitle.textContent = game.title;
       if (crtLink) {
         crtLink.href = game.url;
