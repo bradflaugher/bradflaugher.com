@@ -681,9 +681,12 @@ a:focus-visible, button:focus-visible {
   transform-origin: center;
 }
 .court-link:hover .racquet-balls .rball--1 { transform: translate(-2px, -3px) rotate(-10deg); }
-.court-link:hover .racquet-balls .rball--2 { transform: translate(3px, -2px) rotate(12deg); }
-.court-link:hover .racquet-balls .rball--3 { transform: translate(-2px, 2px) scale(1.08); }
-.court-link:hover .racquet-balls .rball--4 { transform: translate(2px, 2px) scale(1.1); }
+.court-link:hover .racquet-balls .rball--2 { transform: translate(0, -3px) rotate(8deg); }
+.court-link:hover .racquet-balls .rball--3 { transform: translate(3px, -2px) rotate(12deg); }
+.court-link:hover .racquet-balls .rball--4 { transform: translate(-2px, 2px) rotate(-8deg); }
+.court-link:hover .racquet-balls .rball--5 { transform: translate(-1px, 3px) scale(1.08); }
+.court-link:hover .racquet-balls .rball--6 { transform: translate(1px, 3px) scale(1.08); }
+.court-link:hover .racquet-balls .rball--7 { transform: translate(2px, 2px) scale(1.1); }
 
 /* ==================== MOBILE ZERO-SCROLL PORTRAIT SHRINE ==================== */
 @media (max-width: 759px) and (min-height: 501px) {
