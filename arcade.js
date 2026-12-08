@@ -230,7 +230,7 @@
 
     function fmt(val) {
       if (!Number.isFinite(val)) return 'Error';
-      const v = Object.is(val, -0) || Math.abs(val) < 1e-12 ? 0 : val;
+      const v = val === 0 ? 0 : val;
       if (v !== 0 && (Math.abs(v) >= 1e9 || Math.abs(v) < 1e-6)) {
         return v.toExponential(Math.min(fix, 5));
       }
@@ -315,17 +315,54 @@
       }
       if (target === 'i') {
         if (n === 0) return NaN;
-        let rate = 0.005;
-        for (let iter = 0; iter < 60; iter += 1) {
-          const f0 = tvmResidual(rate, n, PV, PMT, FV);
-          if (Math.abs(f0) < 1e-9) return rate * 100;
-          const h = 1e-6;
-          const df = (tvmResidual(rate + h, n, PV, PMT, FV) - f0) / h;
-          if (!Number.isFinite(df) || Math.abs(df) < 1e-12) break;
-          rate -= f0 / df;
-          if (rate <= -0.99) rate = -0.5;
+        const scale = Math.max(1, Math.abs(PV), Math.abs(PMT * n), Math.abs(FV));
+        const tol = 1e-9 * scale;
+        const isRoot = (rate) => Number.isFinite(rate) && rate > -1 && Math.abs(tvmResidual(rate, n, PV, PMT, FV)) <= tol;
+        // 1. Try safeguarded Newton-Raphson from a few starting guesses.
+        for (const start of [0.005, 0.05, -0.05, -0.5]) {
+          let rate = start;
+          for (let iter = 0; iter < 60; iter += 1) {
+            const f0 = tvmResidual(rate, n, PV, PMT, FV);
+            if (!Number.isFinite(f0)) break;
+            if (Math.abs(f0) <= tol) return rate * 100;
+            const h = Math.max(1e-7, Math.abs(rate) * 1e-6);
+            const df = (tvmResidual(rate + h, n, PV, PMT, FV) - f0) / h;
+            if (!Number.isFinite(df) || Math.abs(df) < 1e-12) break;
+            const next = rate - f0 / df;
+            if (!Number.isFinite(next) || next <= -1) break;
+            rate = next;
+          }
+          if (isRoot(rate)) return rate * 100;
         }
-        return rate * 100;
+        // 2. Bracketed bisection fallback across valid rates (-1, 100].
+        const grid = [-0.9999, -0.99, -0.95, -0.9, -0.75, -0.5, -0.25, -0.1, -0.01, 0, 0.01, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 50, 100];
+        for (let idx = 0; idx < grid.length - 1; idx += 1) {
+          let lo = grid[idx];
+          let hi = grid[idx + 1];
+          let flo = tvmResidual(lo, n, PV, PMT, FV);
+          let fhi = tvmResidual(hi, n, PV, PMT, FV);
+          if (!Number.isFinite(flo) || !Number.isFinite(fhi)) continue;
+          if (Math.abs(flo) <= tol) return lo * 100;
+          if (Math.abs(fhi) <= tol) return hi * 100;
+          if ((flo < 0 && fhi > 0) || (flo > 0 && fhi < 0)) {
+            for (let b = 0; b < 80; b += 1) {
+              const mid = 0.5 * (lo + hi);
+              const fmid = tvmResidual(mid, n, PV, PMT, FV);
+              if (!Number.isFinite(fmid)) break;
+              if (Math.abs(fmid) <= tol || Math.abs(hi - lo) <= 1e-12) return mid * 100;
+              if ((flo < 0 && fmid < 0) || (flo > 0 && fmid > 0)) {
+                lo = mid;
+                flo = fmid;
+              } else {
+                hi = mid;
+                fhi = fmid;
+              }
+            }
+            const mid = 0.5 * (lo + hi);
+            if (isRoot(mid)) return mid * 100;
+          }
+        }
+        return NaN;
       }
       return NaN;
     }
@@ -405,7 +442,12 @@
       if (activeShift === 'g') {
         if (k === '-' && entry !== '') {
           entry = entry.slice(0, -1);
-          render(entry === '' ? fmt(0) : entry);
+          if (entry === '' || entry === '-') {
+            entry = '';
+            stack[0] = 0;
+            lift = false;
+          }
+          render();
           return;
         }
         commitEntry();
@@ -575,8 +617,12 @@
           lift = true;
         } else {
           const solved = solveTvm(k);
-          tvm[k] = solved;
-          stack[0] = solved;
+          if (Number.isFinite(solved)) {
+            tvm[k] = solved;
+            stack[0] = solved;
+          } else {
+            stack[0] = NaN;
+          }
           lift = true;
           tvmDirty = false;
         }
