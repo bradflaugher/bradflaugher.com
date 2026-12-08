@@ -708,22 +708,22 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 759px) and (min-height: 501px) {
   .shrine {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1.38fr) minmax(0, 0.81fr) minmax(0, 0.81fr);
+    grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
       "head head"
       "arcade arcade"
       "divid3 github"
       "calc tennis";
-    gap: 8px;
+    gap: 7px;
     padding:
-      max(8px, env(safe-area-inset-top))
-      max(8px, env(safe-area-inset-right))
-      max(8px, env(safe-area-inset-bottom))
-      max(8px, env(safe-area-inset-left));
+      max(6px, env(safe-area-inset-top))
+      max(6px, env(safe-area-inset-right))
+      max(6px, env(safe-area-inset-bottom))
+      max(6px, env(safe-area-inset-left));
   }
 
   .masthead {
-    padding: 5px 10px;
+    padding: 4px 8px;
     box-shadow: 4px 4px 0 var(--purple);
   }
   .masthead__title {
@@ -735,21 +735,35 @@ a:focus-visible, button:focus-visible {
   .litho-chip--play { display: none; }
   .litho-chip { padding: 0 7px; height: 26px; font-size: 9.5px; }
 
-  .cabinet { padding: 7px; gap: 6px; box-shadow: 4px 4px 0 var(--green); }
-  .marquee { padding: 5px 10px; box-shadow: 3px 3px 0 var(--green); }
+  .cabinet { padding: 5px; gap: 5px; box-shadow: 4px 4px 0 var(--green); }
+  .marquee { padding: 4px 8px; box-shadow: 3px 3px 0 var(--green); }
   .marquee__game { font-size: clamp(14px, 4.4vw, 19px); }
-  .crt-shell { padding: 6px; gap: 5px; }
-  .deck { padding: 5px 9px; box-shadow: 3px 3px 0 var(--purple); }
+  .crt-shell { flex: none; padding: 4px; gap: 4px; }
+  .crt-stage { flex: none; width: 100%; container-type: normal; display: block; }
+  .crt-link { width: 100%; height: auto; aspect-ratio: 16 / 10; }
+  .deck { padding: 4px 8px; box-shadow: 3px 3px 0 var(--purple); }
+  .stick-btn { width: 34px; height: 34px; }
+  .arc-btn { height: 32px; }
   .coin-btn { display: none; }
 
-  .artifact { padding: 7px; gap: 5px; box-shadow: 4px 4px 0 var(--purple); }
-  .nameplate { font-size: 10px; padding: 2px 6px; box-shadow: 2px 2px 0 var(--green); }
+  .artifact { padding: 6px; gap: 4px; box-shadow: 4px 4px 0 var(--purple); }
+  .nameplate { font-size: 9.5px; padding: 2px 6px; box-shadow: 2px 2px 0 var(--green); }
   .beam-leds { display: none; }
-  .calc-lcd-link { padding: 4px 6px; }
-  .calc-lcd-num { font-size: 13px; }
-  .ckey { font-size: 9px; }
+  .calc-lcd-link { padding: 3px 6px; }
+  .calc-lcd-num { font-size: 12px; }
+  .ckey { font-size: 8.5px; }
   .code-links { gap: 4px; }
-  .octo-keycap { padding: 5px 4px; font-size: 9.5px; gap: 3px; }
+  .octo-keycap { padding: 4px 4px; font-size: 9px; gap: 3px; }
+}
+
+/* Fallback for short portrait viewports (e.g., 375x553 with browser chrome) so bottom panels never clip */
+@media (max-width: 759px) and (min-height: 501px) and (max-height: 639px) {
+  .shrine {
+    grid-template-rows: auto minmax(0, 1.25fr) minmax(0, 0.875fr) minmax(0, 0.875fr);
+  }
+  .crt-shell { flex: 1 1 0; }
+  .crt-stage { flex: 1 1 0; min-height: 0; container-type: size; display: grid; place-items: center; }
+  .crt-link { width: min(100cqw, calc(100cqh * 1.6)); height: min(100cqh, calc(100cqw / 1.6)); aspect-ratio: auto; }
 }
 
 /* ==================== SHORT / LANDSCAPE PHONE COMPACT 3-COLUMN LAYOUT ==================== */
