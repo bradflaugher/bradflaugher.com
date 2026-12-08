@@ -61,10 +61,6 @@
           "I'D RATHER SINK — THAN CALL BRAD!"
         </button>
       </div>
-
-      <div class="masthead__tools">
-        <a class="litho-chip" href="https://github.com/bradflaugher/bradflaugher.com" rel="noopener" title="View source on GitHub">SRC ↗</a>
-      </div>
     </header>
 
     <!-- ==================== CENTERPIECE: HIGH-CONTRAST ARCADE CABINET ==================== -->
@@ -112,8 +108,6 @@
           <a class="arc-btn arc-btn--play" id="arcade-play" href="https://wurstgame.win" rel="noopener">PLAY ↗</a>
           <button type="button" class="arc-btn" id="arcade-next" aria-label="Next cartridge">▶</button>
         </div>
-
-        <button type="button" class="coin-btn" id="arcade-coin" title="Insert coin">25¢</button>
       </div>
 
       <div class="cabinet-lower" aria-label="Arcade cabinet coin door">
@@ -155,37 +149,61 @@
         <a class="nameplate nameplate--calc" href="https://bradflaugher.github.io/bf-12c/" rel="noopener">BF-12C ↗</a>
       </div>
       <div class="calc-lcd-link">
+        <span class="calc-lcd-flag" id="bf12c-flag" aria-hidden="true"></span>
         <output class="calc-lcd-num" id="bf12c-lcd" aria-live="polite" aria-atomic="true">-1,580.17</output>
       </div>
-      <div class="calc-pad" role="group" aria-label="bf-12c preview keys">
-        <button type="button" class="ckey" data-ckey="n">n</button>
-        <button type="button" class="ckey" data-ckey="i">i</button>
-        <button type="button" class="ckey" data-ckey="PV">PV</button>
-        <button type="button" class="ckey" data-ckey="PMT">PMT</button>
-        <button type="button" class="ckey" data-ckey="FV">FV</button>
-        <button type="button" class="ckey" data-ckey="CHS">CHS</button>
-        <button type="button" class="ckey" data-ckey="ENTER">ENT</button>
-        <button type="button" class="ckey" data-ckey="CLX">CLx</button>
+      <div class="calc-pad" role="group" aria-label="bf-12c RPN financial calculator keys">
+        <!-- Upper half: financial & function keys (authentic bf-12c portrait 5×4) -->
+        <button type="button" class="ckey" data-ckey="n" title="n (g: 12×)">n</button>
+        <button type="button" class="ckey" data-ckey="i" title="i (g: 12÷)">i</button>
+        <button type="button" class="ckey" data-ckey="PV" title="Present Value">PV</button>
+        <button type="button" class="ckey" data-ckey="PMT" title="Payment">PMT</button>
+        <button type="button" class="ckey" data-ckey="FV" title="Future Value">FV</button>
+
+        <button type="button" class="ckey ckey--extra" data-ckey="YX" title="yˣ (g: √x)">yˣ</button>
+        <button type="button" class="ckey ckey--extra" data-ckey="RECIP" title="1/x (g: eˣ)">1/x</button>
+        <button type="button" class="ckey ckey--extra" data-ckey="PCT_T" title="%T (g: LN)">%T</button>
+        <button type="button" class="ckey ckey--extra" data-ckey="DELTA_PCT" title="Δ% (g: FRAC)">Δ%</button>
+        <button type="button" class="ckey ckey--extra" data-ckey="PCT" title="% (g: INTG)">%</button>
+
+        <button type="button" class="ckey ckey--extra" data-ckey="RS" title="R/S">R/S</button>
+        <button type="button" class="ckey ckey--extra" data-ckey="SST" title="SST">SST</button>
+        <button type="button" class="ckey ckey--extra" data-ckey="RDN" title="Roll down (R↓)">R↓</button>
+        <button type="button" class="ckey ckey--extra" data-ckey="SWAP" title="Swap X and Y (f: FIN)">x≷y</button>
+        <button type="button" class="ckey" data-ckey="CLX" title="Clear X (f: REG)">CLx</button>
+
+        <a class="ckey ckey--go" href="https://bradflaugher.github.io/bf-12c/" rel="noopener" aria-label="Open bf-12c" title="Open full bf-12c">↗</a>
+        <button type="button" class="ckey ckey--f" data-ckey="f" title="Gold shift (f)">f</button>
+        <button type="button" class="ckey ckey--g" data-ckey="g" title="Blue shift (g)">g</button>
+        <button type="button" class="ckey ckey--extra" data-ckey="STO" title="Store register (STO 0-9)">STO</button>
+        <button type="button" class="ckey ckey--extra" data-ckey="RCL" title="Recall register (RCL 0-9)">RCL</button>
+
+        <!-- Gold fold divider -->
+        <div class="calc-divider" aria-hidden="true"></div>
+
+        <!-- Lower half: number pad + tall 2-row ENTER (authentic bf-12c portrait 5×4) -->
+        <button type="button" class="ckey" data-ckey="CHS" title="Change sign">CHS</button>
         <button type="button" class="ckey ckey--extra ckey--num" data-ckey="7">7</button>
         <button type="button" class="ckey ckey--extra ckey--num" data-ckey="8">8</button>
         <button type="button" class="ckey ckey--extra ckey--num" data-ckey="9">9</button>
         <button type="button" class="ckey ckey--extra ckey--op" data-ckey="/">÷</button>
+
+        <button type="button" class="ckey ckey--extra" data-ckey="EEX" title="Enter exponent">EEX</button>
         <button type="button" class="ckey ckey--extra ckey--num" data-ckey="4">4</button>
         <button type="button" class="ckey ckey--extra ckey--num" data-ckey="5">5</button>
         <button type="button" class="ckey ckey--extra ckey--num" data-ckey="6">6</button>
-        <button type="button" class="ckey ckey--extra ckey--op" data-ckey="*">×</button>
+        <button type="button" class="ckey ckey--extra ckey--op" data-ckey="*" title="Multiply (g: x²)">×</button>
+
+        <button type="button" class="ckey ckey--enter" data-ckey="ENTER" title="ENTER (g: LSTx)">ENT</button>
         <button type="button" class="ckey ckey--extra ckey--num" data-ckey="1">1</button>
         <button type="button" class="ckey ckey--extra ckey--num" data-ckey="2">2</button>
-        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="3">3</button>
-        <button type="button" class="ckey ckey--extra ckey--op" data-ckey="-">−</button>
-        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="0">0</button>
+        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="3" title="3 (g: n!)">3</button>
+        <button type="button" class="ckey ckey--extra ckey--op" data-ckey="-" title="Subtract (g: ←)">−</button>
+
+        <button type="button" class="ckey ckey--extra ckey--num" data-ckey="0" title="0 (g: x̄)">0</button>
         <button type="button" class="ckey ckey--extra ckey--num" data-ckey=".">.</button>
-        <button type="button" class="ckey ckey--extra ckey--op" data-ckey="SIGMA">Σ+</button>
-        <button type="button" class="ckey ckey--extra ckey--op" data-ckey="+">+</button>
-        <button type="button" class="ckey ckey--f" data-ckey="f">f</button>
-        <button type="button" class="ckey ckey--g" data-ckey="g">g</button>
-        <button type="button" class="ckey" data-ckey="RPN">RPN</button>
-        <a class="ckey ckey--go" href="https://bradflaugher.github.io/bf-12c/" rel="noopener" aria-label="Open bf-12c">↗</a>
+        <button type="button" class="ckey ckey--extra ckey--op" data-ckey="SIGMA" title="Σ+">Σ+</button>
+        <button type="button" class="ckey ckey--op" data-ckey="+">+</button>
       </div>
     </section>
 
