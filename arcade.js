@@ -139,23 +139,41 @@
       });
     }
 
-    // Horizontal touch swipe anywhere on the page cycles through games
-    let touchStartX = null;
-    let touchStartY = null;
+    // Horizontal touch swipe anywhere on the page acts like a physical joystick:
+    // swipe right -> tilt joystick right + next game; swipe left -> tilt left + prev game.
+    let swipeId = null;
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let suppressClick = false;
+
     document.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
+      if (e.touches.length !== 1) {
+        swipeId = null;
+        return;
+      }
+      const t = e.touches[0];
+      swipeId = t.identifier;
+      swipeStartX = t.clientX;
+      swipeStartY = t.clientY;
     }, { passive: true });
 
     document.addEventListener('touchend', (e) => {
-      if (touchStartX === null || touchStartY === null || e.changedTouches.length !== 1) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      touchStartX = null;
-      touchStartY = null;
-      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        if (dx < 0) {
+      if (swipeId === null) return;
+      let t = null;
+      for (let i = 0; i < e.changedTouches.length; i += 1) {
+        if (e.changedTouches[i].identifier === swipeId) {
+          t = e.changedTouches[i];
+          break;
+        }
+      }
+      if (!t) return;
+      swipeId = null;
+      const dx = t.clientX - swipeStartX;
+      const dy = t.clientY - swipeStartY;
+      if (Math.abs(dx) >= 28 && Math.abs(dx) > Math.abs(dy)) {
+        suppressClick = true;
+        window.setTimeout(() => { suppressClick = false; }, 350);
+        if (dx > 0) {
           nudgeStick(1);
           showGame(idx + 1);
         } else {
@@ -164,6 +182,18 @@
         }
       }
     }, { passive: true });
+
+    document.addEventListener('touchcancel', () => {
+      swipeId = null;
+    }, { passive: true });
+
+    document.addEventListener('click', (e) => {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClick = false;
+      }
+    }, true);
 
     showGame(0);
     if (!reducedMotion) {
