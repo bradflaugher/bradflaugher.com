@@ -638,6 +638,8 @@ a:focus-visible, button:focus-visible {
 /* ==================== PANEL 2: BF-12C AUTHENTIC COLOR SCHEME (PRESERVED!) ==================== */
 .artifact--calc {
   grid-area: calc;
+  container-type: size;
+  container-name: calc;
   background:
     linear-gradient(180deg, #d8ae48 0 18%, #111111 18% 19.5%, #201d1a 19.5% 100%);
   padding: clamp(8px, 1.2vmin, 13px);
@@ -695,6 +697,15 @@ a:focus-visible, button:focus-visible {
   display: grid;
   place-items: center;
   text-decoration: none;
+}
+
+@container calc (max-height: 299px) {
+  .calc-pad {
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+  .ckey--extra {
+    display: none;
+  }
 }
 
 /* ==================== PANEL 3: GITHUB GREEN CONTRIBUTION VIEW (PRESERVED!) ==================== */
