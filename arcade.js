@@ -11,7 +11,9 @@
     { title: 'Pip Pip Pow!', url: 'https://pippippow.win', media: '/media/pip-pip-pow.webp', still: '/media/stills/pip-pip-pow.webp', alt: 'Pip Pip Pow!: domino logic puzzle gameplay' },
     { title: 'Box-Ticker Chess', url: 'https://boxtickerchess.win', media: '/media/box-ticker-chess.webp', still: '/media/stills/box-ticker-chess.webp', alt: 'Box-Ticker Chess: Three-Check chess gameplay' },
     { title: 'post-training', url: 'https://post-training.win', media: '/media/post-training.webp', still: '/media/stills/post-training.webp', alt: 'post-training: 11.8M browser language model word game' },
-    { title: "'Bout That Action", url: 'https://play.google.com/store/apps/details?id=com.bradflaugher.aboutthataction', media: '/media/bout-that-action.webp', still: '/media/stills/bout-that-action.webp', alt: "'Bout That Action: drop in from the roof and clear the tower on Android" }
+    { title: "'Bout That Action", url: 'https://play.google.com/store/apps/details?id=com.bradflaugher.aboutthataction', media: '/media/bout-that-action.webp', still: '/media/stills/bout-that-action.webp', alt: "'Bout That Action: drop in from the roof and clear the tower on Android" },
+    { title: 'PokerSI', url: 'https://play.google.com/store/apps/details?id=com.bradflaugher.pokersi', media: '/media/pokersi.gif', still: '/media/stills/pokersi.webp', alt: 'PokerSI: Texas Holdem on Android against on-device AI opponents' },
+    { title: 'CozyGrams', url: 'https://play.google.com/store/apps/details?id=com.cozygrams.tv', media: '/media/cozygrams.gif', still: '/media/stills/cozygrams.webp', alt: 'CozyGrams: couch co-op nonograms for Android TV' }
   ];
 
   // --- 1. High-Contrast Arcade Cabinet + Page-Wide Swipe Control ---
