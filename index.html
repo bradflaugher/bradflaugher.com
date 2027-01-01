@@ -219,14 +219,16 @@
           <path d="M12 96 V10 H116 V96" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
           <rect x="4" y="88" width="120" height="13" rx="2" fill="#111111"/>
           <rect x="24" y="82" width="80" height="6" fill="#2db7f5" stroke="#111111" stroke-width="2.5"/>
-          <!-- The boat every 3D printer prints first -->
-          <g class="print-boat" stroke="#111111" stroke-width="2.5" stroke-linejoin="round">
-            <path d="M28 58 L46 62 H98 L92 81 H40 Z" fill="#00ae42"/>
-            <path d="M52 62 V42 H80 V62 Z" fill="#00ae42"/>
-            <path d="M48 42 V36 H84 V42 Z" fill="#39d353"/>
-            <path d="M58 48 H73 V62 H58 Z" fill="#111111"/>
-            <path d="M85 62 V50 H93 V62 Z" fill="#39d353"/>
-            <path d="M38 69 H92 M42 75 H90" fill="none" stroke-width="1.5" opacity="0.5"/>
+          <!-- Skull on the print bed -->
+          <g class="print-part" stroke="#111111" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M64 36 C43 36 35 46 36 57 C36 64 41 67 47 69 V81 H81 V69 C87 67 92 64 92 57 C93 46 85 36 64 36 Z" fill="#ffffff"/>
+            <path d="M76 39 C86 42 92 48 91 57 C91 63 87 66 80 68 V80 H75 V67 C84 62 86 50 76 39 Z" fill="#2db7f5" stroke="none"/>
+            <g fill="#111111" stroke="none">
+              <ellipse cx="53" cy="57" rx="7" ry="6.5"/>
+              <ellipse cx="75" cy="57" rx="7" ry="6.5"/>
+              <path d="M64 62 L59.5 70 H68.5 Z"/>
+            </g>
+            <path d="M55.5 74 V81 M64 74 V81 M72.5 74 V81" fill="none"/>
           </g>
           <!-- Gantry + nozzle -->
           <g class="print-gantry">
@@ -237,13 +239,11 @@
           </g>
           <!-- Slogan -->
           <g class="print-slogan" text-anchor="middle">
-            <text x="181" y="39" textLength="92" lengthAdjust="spacingAndGlyphs" font-size="30">LET'S</text>
-            <rect x="133" y="52" width="101" height="47" fill="#111111"/>
-            <rect x="130" y="49" width="101" height="47" fill="#e62129" stroke="#111111" stroke-width="2.5"/>
-            <g fill="#ffffff">
-              <text x="180.5" y="69" textLength="62" lengthAdjust="spacingAndGlyphs" font-size="19">MAKE</text>
-              <text x="180.5" y="90" textLength="89" lengthAdjust="spacingAndGlyphs" font-size="19">THINGS!</text>
-            </g>
+            <rect x="133" y="11" width="101" height="88" fill="#111111"/>
+            <rect x="130" y="8" width="101" height="88" fill="#e62129" stroke="#111111" stroke-width="2.5"/>
+            <text x="180.5" y="35" textLength="72" lengthAdjust="spacingAndGlyphs" font-size="25">LET'S</text>
+            <text x="180.5" y="61" textLength="72" lengthAdjust="spacingAndGlyphs" font-size="25">MAKE</text>
+            <text x="180.5" y="87" textLength="89" lengthAdjust="spacingAndGlyphs" font-size="25">THINGS!</text>
           </g>
         </svg>
       </a>
