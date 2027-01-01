@@ -1,6 +1,6 @@
 /* Windows High-Contrast Black × Roy Lichtenstein Pop-Art Lithograph for bradflaugher.com
    100% self-contained: pure black, electric purple & terminal green HC theme,
-   authentic bf-12c & GitHub panels, zero external deps, zero scroll. */
+   authentic bf-12c panel, Maker HQ, zero external deps, zero scroll. */
 
 @font-face {
   font-family: 'Hack';
@@ -91,7 +91,7 @@ a:focus-visible, button:focus-visible {
   grid-template-rows: auto auto minmax(0, 1fr);
   grid-template-areas:
     "head head head"
-    "divid3 arcade github"
+    "divid3 arcade maker"
     "calc arcade tennis";
 }
 
@@ -235,7 +235,7 @@ a:focus-visible, button:focus-visible {
 }
 .nameplate--bw { background: #ffffff; color: #000000; border-color: #ffffff; box-shadow: 2px 2px 0 #555555; }
 .nameplate--calc { background: #111111; color: #f3d27a; border-color: #111111; box-shadow: 2px 2px 0 #111111; }
-.nameplate--gh { background: #26a641; color: #ffffff; border-color: #090d12; box-shadow: 2px 2px 0 #090d12; }
+.nameplate--maker { box-shadow: 3px 3px 0 #111111; }
 .nameplate--club { background: #ffd600; color: #111111; border-color: #111111; box-shadow: 2px 2px 0 #111111; }
 
 /* ==================== CENTERPIECE: HIGH-CONTRAST ARCADE CABINET ==================== */
@@ -733,73 +733,100 @@ a:focus-visible, button:focus-visible {
   }
 }
 
-/* ==================== PANEL 3: GITHUB GREEN CONTRIBUTION VIEW (PRESERVED!) ==================== */
-.artifact--github {
-  grid-area: github;
-  background-color: #161b22;
-  background-image: radial-gradient(circle, rgba(57, 211, 83, 0.14) 1.5px, transparent 1.6px);
+/* ==================== PANEL 3: MAKER HQ (HOT RED, 3D PRINTER, THREE MAKER LINKS) ==================== */
+.artifact--maker {
+  grid-area: maker;
+  container-type: size;
+  container-name: maker;
+  /* Size containment hides content height from the auto grid row, so state it */
+  contain-intrinsic-height: clamp(190px, 17.6vw, 250px);
+  background-color: #e62129;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.24) 1.5px, transparent 1.6px);
   background-size: 9px 9px;
   padding: clamp(8px, 1.2vmin, 13px);
   gap: 8px;
-  justify-content: space-between;
 }
 
-.led-matrix {
-  flex: none;
-  width: 100%;
+.print-bay {
+  flex: 1 1 0;
   min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  grid-template-rows: repeat(5, auto);
-  gap: clamp(3px, 0.55vmin, 6px);
-  padding: clamp(6px, 0.9vmin, 9px);
-  border: 3px solid #090d12;
-  background: #0d1117;
-  cursor: pointer;
+  padding: 4px;
+  border: 3px solid #111111;
+  background-color: #ffd600;
+  background-image: radial-gradient(circle, rgba(230, 33, 41, 0.3) 1.4px, transparent 1.5px);
+  background-size: 8px 8px;
+  box-shadow: 3px 3px 0 #111111;
+  overflow: hidden;
+}
+.print-bay svg { display: block; width: 100%; height: 100%; }
+.print-slogan { font-family: var(--display); font-weight: 900; fill: #111111; }
+
+/* Prints the boat bottom-up, then holds the finished part */
+.print-boat { animation: print-boat 14s linear infinite; }
+.print-gantry { animation: print-gantry 14s linear infinite; }
+.print-nozzle { animation: print-nozzle 0.9s ease-in-out infinite alternate; }
+@keyframes print-boat {
+  0% { clip-path: inset(100% -3px -3px -3px); }
+  55%, 100% { clip-path: inset(-3px); }
+}
+@keyframes print-gantry {
+  0% { transform: translateY(47px); }
+  55%, 96% { transform: translateY(0); }
+  100% { transform: translateY(47px); }
+}
+@keyframes print-nozzle {
+  from { transform: translateX(-24px); }
+  to { transform: translateX(24px); }
 }
 
-.led-cell {
-  aspect-ratio: 1;
-  border-radius: 3px;
-  border: 1.5px solid #090d12;
-  background: #161b22;
-  transition: transform 0.16s ease, background 0.16s ease;
-}
-.led-cell.l1 { background: #0e4429; }
-.led-cell.l2 { background: #26a641; }
-.led-cell.l3 { background: #39d353; }
-.led-matrix.is-pulsing .led-cell { transform: scale(1.14); background: #56f06e; }
-
-.code-links {
+.maker-links {
   flex: none;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   gap: 6px;
 }
 
-.octo-keycap {
+.maker-link {
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: clamp(6px, 1vh, 10px) 8px;
-  border: 3px solid #090d12;
-  background: #39d353;
-  color: #090d12;
-  font: 900 clamp(11px, 1.2vw, 14px)/1 var(--display);
-  letter-spacing: 0.05em;
-  box-shadow: 3px 3px 0 #090d12;
-  transition: transform 0.08s ease;
+  gap: 7px;
+  padding: 3px 9px;
+  border: 3px solid #111111;
+  color: #111111;
+  font: 900 clamp(11px, 1.15vw, 15px)/1 var(--display);
+  letter-spacing: 0.04em;
+  box-shadow: 3px 3px 0 #111111;
   white-space: nowrap;
+  transition: transform 0.08s ease, background 0.08s ease;
 }
-.octo-keycap:hover { background: #56f06e; }
-.octo-keycap:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #090d12; }
+.maker-link:hover { transform: translate(-1px, -1px); }
+.maker-link:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111111; }
+.maker-link__icon { flex: none; width: 1.25em; height: 1.25em; line-height: 1.25; text-align: center; }
+.maker-link__name { flex: 1 1 auto; }
+.maker-link__what {
+  display: none;
+  font: 700 9.5px/1 var(--pixel);
+  letter-spacing: 0.02em;
+}
+.maker-link--mw { background: #1fd65f; }
+.maker-link--mw:hover { background: #56f06e; }
+.maker-link--gh { background: #ffffff; }
+.maker-link--gh:hover { background: #d9ecff; }
+.maker-link--hf { background: #ffd600; }
+.maker-link--hf:hover { background: #ffe44d; }
 
-.octo-keycap--hf {
-  background: #ffd600;
-  color: #090d12;
+@container maker (min-width: 222px) {
+  .maker-link__what { display: block; }
 }
-.octo-keycap--hf:hover { background: #ffe44d; }
+/* No room for the printer: the links take the whole panel */
+@container maker (max-height: 159px) {
+  .print-bay { display: none; }
+  .maker-links { flex: 1 1 0; }
+  .maker-link { padding-block: 0; }
+}
 
 /* ==================== PANEL 4: CLUBLOCKER (TOURNAMENT GREEN & HARD-COURT BLUE) ==================== */
 .artifact--tennis {
@@ -862,7 +889,7 @@ a:focus-visible, button:focus-visible {
     grid-template-areas:
       "head head"
       "arcade arcade"
-      "divid3 github"
+      "divid3 maker"
       "calc tennis";
     gap: clamp(7px, 1.7vw, 14px);
     padding:
@@ -913,10 +940,10 @@ a:focus-visible, button:focus-visible {
   .ckey--extra, .calc-divider { display: none; }
   .ckey--enter { grid-row: auto; }
   .ckey--go { order: 12; }
-  .led-matrix { flex: 1 1 0; grid-template-rows: repeat(5, 1fr); }
-  .led-cell { aspect-ratio: auto; }
-  .code-links { gap: clamp(4px, 1vw, 8px); }
-  .octo-keycap { padding: clamp(4px, 1vw, 9px) clamp(4px, 1vw, 8px); font-size: clamp(9px, 2.2vw, 18px); gap: clamp(3px, 0.8vw, 6px); }
+  .maker-links { gap: clamp(4px, 1vw, 8px); }
+  .print-bay { padding: clamp(3px, 0.8vw, 8px); }
+  .maker-link { padding: clamp(5px, 1.2vw, 12px) clamp(5px, 1.4vw, 14px); font-size: clamp(10.5px, 2.8vw, 22px); gap: clamp(4px, 1vw, 9px); border-width: 2.5px; }
+  .maker-link__what { font-size: clamp(9px, 1.5vw, 14px); }
   .court-link {
     background-color: #155fd1;
     background-image:
@@ -936,6 +963,7 @@ a:focus-visible, button:focus-visible {
   .crt-shell { flex: 1 1 0; }
   .crt-stage { flex: 1 1 0; min-height: 0; container-type: size; display: grid; place-items: center; }
   .crt-link { width: min(100cqw, calc(100cqh * 1.6)); height: min(100cqh, calc(100cqw / 1.6)); aspect-ratio: auto; }
+  .maker-link { padding-block: 3px; font-size: clamp(10.5px, 2vw, 16px); }
 }
 
 /* ==================== SHORT / LANDSCAPE PHONE COMPACT 3-COLUMN LAYOUT ==================== */
@@ -979,10 +1007,8 @@ a:focus-visible, button:focus-visible {
   .ckey--extra, .calc-divider { display: none; }
   .ckey--enter { grid-row: auto; }
   .ckey--go { order: 12; }
-  .led-matrix { flex: 1 1 0; grid-template-rows: repeat(5, 1fr); }
-  .led-cell { aspect-ratio: auto; }
-  .code-links { gap: 4px; }
-  .octo-keycap { padding: 4px 3px; font-size: 8.5px; gap: 2px; }
+  .maker-links { gap: 4px; }
+  .maker-link { padding: 3px 6px; font-size: 10.5px; gap: 5px; border-width: 2px; box-shadow: 2px 2px 0 #111111; }
   .court-link {
     background-color: #155fd1;
     background-image:
@@ -997,4 +1023,5 @@ a:focus-visible, button:focus-visible {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
+  .print-boat, .print-gantry, .print-nozzle { animation: none; }
 }
