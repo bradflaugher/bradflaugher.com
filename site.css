@@ -540,11 +540,7 @@ a:focus-visible, button:focus-visible {
 }
 
 @container cabinet (min-height: 700px) {
-  .crt-link {
-    width: min(100%, calc((100cqh - 285px) * 1.6));
-  }
   .deck {
-    flex: 0 0 auto;
     padding: clamp(12px, 2vh, 22px) clamp(16px, 2.2vw, 28px);
   }
   .stick-btn {
@@ -559,9 +555,12 @@ a:focus-visible, button:focus-visible {
     font-size: clamp(17px, 2vw, 24px);
     padding: 0 clamp(28px, 3.6vw, 48px);
   }
-  .cabinet-lower {
-    display: flex;
-  }
+}
+/* Coin door only where it fits below a good-sized screen */
+@container cabinet (min-height: 860px) or ((min-height: 700px) and (max-width: 680px)) or ((min-height: 650px) and (max-width: 500px)) {
+  .crt-link { width: min(100%, calc((100cqh - 385px) * 1.6)); }
+  .deck { flex: 0 0 auto; }
+  .cabinet-lower { display: flex; }
 }
 
 /* ==================== PANEL 1: DIVID3 (STARK BLACK & WHITE) ==================== */
@@ -616,9 +615,6 @@ a:focus-visible, button:focus-visible {
   letter-spacing: 0.02em;
   color: #000000;
   background: #ffffff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* ==================== PANEL 2: BF-12C AUTHENTIC COLOR SCHEME (PRESERVED!) ==================== */
@@ -627,7 +623,7 @@ a:focus-visible, button:focus-visible {
   container-type: size;
   container-name: calc;
   background:
-    linear-gradient(180deg, #d8ae48 0 18%, #111111 18% 19.5%, #201d1a 19.5% 100%);
+    linear-gradient(180deg, #d8ae48 0 min(18%, 62px), #111111 min(18%, 62px) min(19.5%, 65px), #201d1a min(19.5%, 65px) 100%);
   padding: clamp(8px, 1.2vmin, 13px);
   gap: 7px;
 }
@@ -653,7 +649,7 @@ a:focus-visible, button:focus-visible {
 .calc-lcd-flag.is-reg { color: #d8ae48; }
 
 .calc-lcd-num {
-  font: 700 clamp(14px, 1.8vw, 20px)/1 var(--pixel);
+  font: 700 clamp(9px, min(1.8vw, 9cqi), 20px)/1 var(--pixel);
   color: #3dff8b;
   letter-spacing: 0.05em;
   overflow: hidden;
@@ -818,7 +814,7 @@ a:focus-visible, button:focus-visible {
 .maker-link--hf { background: #ffd600; }
 .maker-link--hf:hover { background: #ffe44d; }
 
-@container maker (min-width: 222px) {
+@container maker (min-width: 229px) {
   .maker-link__what { display: block; }
 }
 /* No room for the printer: the links take the whole panel */
@@ -882,7 +878,7 @@ a:focus-visible, button:focus-visible {
 .court-link:hover .racquet-balls .rball--7 { transform: translate(2px, 2px) scale(1.1); }
 
 /* ==================== PORTRAIT / NARROW ZERO-SCROLL SHRINE ==================== */
-@media (max-width: 759px) and (min-height: 501px), (max-aspect-ratio: 1 / 1) and (min-height: 501px) {
+@media (max-width: 759px) and (min-height: 501px), (max-aspect-ratio: 4 / 5) and (min-height: 501px) {
   .shrine {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr);
@@ -955,8 +951,8 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Fallback for shorter / squarer portrait viewports (e.g., 375x553 or 768x1024) so bottom panels never clip */
-@media (max-width: 759px) and (min-height: 501px) and (max-height: 639px),
-       (max-aspect-ratio: 1 / 1) and (min-aspect-ratio: 2 / 3) and (min-height: 501px) {
+@media (max-width: 759px) and (min-height: 501px) and (max-height: 699px),
+       (max-aspect-ratio: 4 / 5) and (min-aspect-ratio: 2 / 3) and (min-height: 501px) {
   .shrine {
     grid-template-rows: auto minmax(0, 1.55fr) minmax(0, 0.85fr) minmax(0, 0.85fr);
   }
@@ -1016,6 +1012,27 @@ a:focus-visible, button:focus-visible {
       linear-gradient(0deg, transparent 48%, #ffffff 48% 52%, transparent 52%);
   }
   .court-bg { display: none; }
+}
+
+/* Short phones: trim the cabinet chrome so the game screen stays big */
+@media (max-width: 759px) and (min-height: 501px) and (max-height: 699px) {
+  .shrine { grid-template-rows: auto minmax(0, 1.75fr) minmax(0, 0.85fr) minmax(0, 0.85fr); gap: 6px; }
+  .cabinet { padding: 4px; gap: 5px; }
+  .marquee { padding: 2px 8px; box-shadow: none; }
+  .marquee__led { padding: 2px 7px; }
+  .crt-shell { padding: 3px; gap: 3px; }
+  .deck { padding: 2px 8px; box-shadow: none; }
+  .stick-btn { width: 28px; height: 28px; }
+  .arc-btn { height: 27px; }
+  .artifact { padding: 5px; }
+}
+
+/* Very narrow side columns: keep every maker link on one line */
+@container maker (max-width: 142px) {
+  .maker-link { padding-inline: 5px; gap: 4px; font-size: 10px; letter-spacing: 0.01em; }
+}
+@container maker (max-width: 116px) {
+  .maker-link { font-size: 9px; letter-spacing: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
