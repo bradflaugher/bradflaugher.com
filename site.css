@@ -759,13 +759,13 @@ a:focus-visible, button:focus-visible {
   overflow: hidden;
 }
 .print-bay svg { display: block; width: 100%; height: 100%; }
-.print-slogan { font-family: var(--display); font-weight: 900; fill: #111111; }
+.print-slogan { font-family: var(--display); font-weight: 900; fill: #ffffff; }
 
-/* Prints the boat bottom-up, then holds the finished part */
-.print-boat { animation: print-boat 14s linear infinite; }
+/* Prints the skull bottom-up, then holds the finished part */
+.print-part { animation: print-part 14s linear infinite; }
 .print-gantry { animation: print-gantry 14s linear infinite; }
 .print-nozzle { animation: print-nozzle 0.9s ease-in-out infinite alternate; }
-@keyframes print-boat {
+@keyframes print-part {
   0% { clip-path: inset(100% -3px -3px -3px); }
   55%, 100% { clip-path: inset(-3px); }
 }
@@ -1023,5 +1023,5 @@ a:focus-visible, button:focus-visible {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
-  .print-boat, .print-gantry, .print-nozzle { animation: none; }
+  .print-part, .print-gantry, .print-nozzle { animation: none; }
 }
