@@ -643,18 +643,7 @@
     });
   }
 
-  // --- 3. GitHub Contribution Matrix Pulse ---
-  const ledMatrix = document.getElementById('gh-matrix');
-  if (ledMatrix) {
-    let pulseTimer = null;
-    ledMatrix.addEventListener('click', () => {
-      ledMatrix.classList.add('is-pulsing');
-      if (pulseTimer) window.clearTimeout(pulseTimer);
-      pulseTimer = window.setTimeout(() => ledMatrix.classList.remove('is-pulsing'), 420);
-    });
-  }
-
-  // --- 4. Lichtenstein "Drowning Girl" Thought-Cloud Easter Egg ---
+  // --- 3. Lichtenstein "Drowning Girl" Thought-Cloud Easter Egg ---
   const bubble = document.getElementById('brad-bubble');
   if (bubble) {
     const quips = [
